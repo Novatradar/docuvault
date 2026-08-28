@@ -28,6 +28,14 @@ import {
   HeartHandshake,
   CheckCircle,
   Menu,
+  HardHat,
+  Compass,
+  Ruler,
+  Truck,
+  Layers,
+  Star,
+  Home,
+  ArrowLeft,
 } from "lucide-react";
 import { api } from "./services/api";
 import { cryptoEngine } from "./services/crypto";
@@ -36,7 +44,61 @@ import { offlineDb } from "./services/offlineDb";
 const STORAGE_KEY = "docuvault_active_transfer_v1";
 const USER_KEY = "docuvault_registered_user_v1";
 
-// Authentic App Icons for Direct Share
+// 1. Authentic Brand Icons
+const GoogleDriveLogo = () => (
+  <svg viewBox="0 0 87.3 78" className="w-6 h-6 sm:w-7 sm:h-7">
+    <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+    <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+    <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+    <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+    <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+    <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+  </svg>
+);
+
+const SharePointLogo = () => (
+  <svg viewBox="0 0 2048 2048" className="w-6 h-6 sm:w-7 sm:h-7">
+    <path fill="#038387" d="M1280 256v640H640V256h640z"/>
+    <path fill="#004e52" d="M1408 896v640H768V896h640z"/>
+    <path fill="#0078d4" d="M2048 512v1024H1024V512h1024z"/>
+    <path fill="#232733" opacity=".2" d="M1024 896v640H768V896h256z"/>
+    <path fill="#107c41" d="M1024 1024v768H256v-768h768z"/>
+  </svg>
+);
+
+const OneDriveLogo = () => (
+  <svg viewBox="0 0 2048 2048" className="w-6 h-6 sm:w-7 sm:h-7">
+    <path fill="#0078d4" d="M1426 738q69 0 131 23t112 65 83 100 44 126q60 13 110 46t86 80 52 108 19 126q0 80-30 149t-82 122-123 83-150 31H448q-93 0-174-35t-142-96-96-143T0 1424q0-85 30-161t84-135 127-95 157-45q25-83 75-151t119-117 151-73 171-26q69 0 134 18t123 52 104 81 77 104q31-18 67-27t74-10z"/>
+  </svg>
+);
+
+const DropboxLogo = () => (
+  <svg viewBox="0 0 40 40" className="w-6 h-6 sm:w-7 sm:h-7">
+    <path fill="#0061ff" d="M10.1 6.5L0 13.1l8.1 6.5 10.1-6.6-8.1-6.5zm19.8 0l-8.1 6.5 10.1 6.6 8.1-6.5-10.1-6.6zM0 26.2l10.1 6.6 8.1-6.6-10.1-6.5L0 26.2zm29.9-6.5l-10.1 6.5 8.1 6.6 10.1-6.6-8.1-6.5zM20 27.8l-8.1 6.6 8.1 6.6 8.1-6.6-8.1-6.6z"/>
+  </svg>
+);
+
+// TrustScore 4.9 Star Rating Component
+const TrustpilotBadge = () => (
+  <div className="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-sm border border-slate-200/80 px-4 py-2 rounded-full shadow-sm">
+    <div className="flex items-center gap-1 text-emerald-500">
+      <div className="bg-[#00b67a] text-white p-1 rounded font-bold text-[10px] flex items-center gap-1 px-1.5">
+        ★ Trustpilot
+      </div>
+      <div className="flex text-[#00b67a]">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} className="w-3.5 h-3.5 fill-current text-[#00b67a]" />
+        ))}
+      </div>
+    </div>
+    <div className="text-xs font-bold text-slate-800">
+      TrustScore <span className="text-emerald-600 font-extrabold">4.9 / 5</span>
+      <span className="text-slate-400 font-normal ml-1">(2,400+ Job Site Reviews)</span>
+    </div>
+  </div>
+);
+
+// App Icons for Direct Share
 const GmailIcon = () => (
   <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-sm">
     <path fill="#4caf50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"/>
@@ -47,13 +109,6 @@ const GmailIcon = () => (
   </svg>
 );
 
-const TelegramIcon = () => (
-  <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-sm">
-    <circle cx="24" cy="24" r="21" fill="#29b6f6"/>
-    <path fill="#fff" d="M33.95 15l-3.73 17.65c-.28 1.25-1.02 1.56-2.07.97l-5.71-4.21-2.76 2.66c-.3.31-.57.57-1.16.57l.41-5.83 10.6-9.58c.46-.41-.1-.64-.71-.23l-13.1 8.25-5.65-1.77c-1.23-.38-1.25-1.23.26-1.82l22.1-8.52c1.02-.37 1.92.25 1.52 1.86z"/>
-  </svg>
-);
-
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-sm">
     <circle cx="24" cy="24" r="21" fill="#4caf50"/>
@@ -61,10 +116,10 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const FacebookIcon = () => (
+const TelegramIcon = () => (
   <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-sm">
-    <circle cx="24" cy="24" r="21" fill="#1877f2"/>
-    <path fill="#fff" d="M26.5 37v-12h4l.6-4.7h-4.6v-3c0-1.4.4-2.3 2.4-2.3h2.5V10.8c-.4-.1-1.9-.2-3.6-.2-3.6 0-6 2.2-6 6.2v3.5h-4v4.7h4V37h4.7z"/>
+    <circle cx="24" cy="24" r="21" fill="#29b6f6"/>
+    <path fill="#fff" d="M33.95 15l-3.73 17.65c-.28 1.25-1.02 1.56-2.07.97l-5.71-4.21-2.76 2.66c-.3.31-.57.57-1.16.57l.41-5.83 10.6-9.58c.46-.41-.1-.64-.71-.23l-13.1 8.25-5.65-1.77c-1.23-.38-1.25-1.23.26-1.82l22.1-8.52c1.02-.37 1.92.25 1.52 1.86z"/>
   </svg>
 );
 
@@ -75,31 +130,24 @@ const LinkedinIcon = () => (
   </svg>
 );
 
-const XIcon = () => (
-  <svg viewBox="0 0 48 48" className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-sm">
-    <rect width="42" height="42" x="3" y="3" rx="8" fill="#000000"/>
-    <path fill="#fff" d="M28.3 12h4.5l-9.8 11.2 11.5 15.3H25.4l-7.1-9.3-8.1 9.3H5.7l10.5-12L5.2 12h9.3l6.4 8.5L28.3 12zm-1.6 23.8h2.5L14.4 14.6h-2.7L26.7 35.8z"/>
-  </svg>
-);
-
-// DocuSign Styled Brand Logo
-export const DocuSignStyleLogo = () => (
+// Construction & Engineering Brand Logo
+export const DocuVaultLogo = () => (
   <div className="flex items-center gap-2 select-none group cursor-pointer">
-    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#130032] flex items-center justify-center text-white shadow-md relative overflow-hidden group-hover:scale-105 transition">
-      <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ffc72c] absolute top-1.5 right-1.5"></div>
-      <span className="font-extrabold text-base sm:text-lg text-white font-sans tracking-tighter">d</span>
+    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#130032] flex items-center justify-center text-white shadow-md relative overflow-hidden group-hover:scale-105 transition border border-amber-400/30">
+      <div className="w-2.5 h-2.5 rounded-full bg-[#ffc72c] absolute top-1.5 right-1.5"></div>
+      <span className="font-extrabold text-lg sm:text-xl text-white font-sans tracking-tighter">d</span>
     </div>
     <div className="flex flex-col">
-      <div className="flex items-center gap-1">
-        <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#130032] leading-none">
+      <div className="flex items-center gap-1.5">
+        <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#130032] leading-none">
           docuvault
         </span>
-        <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ffc72c] text-[#130032] uppercase tracking-wider">
-          PRO
+        <span className="text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#ffc72c] text-[#130032] uppercase tracking-wider">
+          BUILD PRO
         </span>
       </div>
-      <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 tracking-wider">
-        by LiteFlash &bull; Austin, Texas
+      <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 tracking-wider flex items-center gap-1">
+        <span>Construction & Engineering Vault</span> &bull; <span>Austin, TX</span>
       </span>
     </div>
   </div>
@@ -119,7 +167,6 @@ export function App() {
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Mobile menu state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Result state
@@ -129,7 +176,7 @@ export function App() {
   const [expiresAt, setExpiresAt] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Modals & Registration state
+  // Modals & Registration
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
@@ -138,13 +185,12 @@ export function App() {
   const [regError, setRegError] = useState("");
   const [regLoading, setRegLoading] = useState(false);
 
-  // Newsletter state
+  // Newsletter
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSuccess, setNewsletterSuccess] = useState(false);
   const [newsletterError, setNewsletterError] = useState("");
 
   const [showTermsModal, setShowTermsModal] = useState(false);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -154,11 +200,10 @@ export function App() {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.link) {
           setResultLink(parsed.link);
-          setResultSender(parsed.sender || "DocuVault User");
-          setResultTitle(parsed.title || "File Transfer");
+          setResultSender(parsed.sender || "Contractor");
+          setResultTitle(parsed.title || "Project Drawings");
           setExpiresAt(parsed.expiresAt || "");
-          offlineDb.clearDraft().catch(() => {});
-      setView("success");
+          setView("success");
         }
       }
 
@@ -167,7 +212,7 @@ export function App() {
         setRegisteredUser(JSON.parse(savedUser));
       }
 
-      // Check for temporary offline draft in IndexedDB
+      // Restore temporary draft from IndexedDB
       offlineDb.getDraft().then((draft) => {
         if (draft && draft.fileBlob && !saved) {
           const restoredFile = new File([draft.fileBlob], draft.name, { type: draft.type });
@@ -176,9 +221,9 @@ export function App() {
           if (draft.title) setTitle(draft.title);
           if (draft.message) setMessage(draft.message);
         }
-      }).catch((err) => console.warn("IndexedDB draft read:", err));
+      }).catch((err) => console.warn("IndexedDB read:", err));
     } catch (e) {
-      console.warn("Could not parse saved state:", e);
+      console.warn("Could not parse state:", e);
     }
   }, []);
 
@@ -205,74 +250,52 @@ export function App() {
     });
 
     if (oversized) {
-      setErrorMessage("File exceeds the 5 MB limit. Please select files under 5 MB.");
+      setErrorMessage("File exceeds 5 MB job site limit. Please select blueprint or CAD specs under 5 MB.");
     }
 
     if (valid.length > 0) {
       setFiles([valid[0]]);
-      // Immediately store in browser's local IndexedDB
       offlineDb.saveDraft({
         file: valid[0],
         senderName,
         title,
-        message
-      }).catch((e) => console.warn("IndexedDB save draft error:", e));
+        message,
+      }).catch(() => {});
     }
   };
 
-  const handleRemoveFile = (index) => {
+  const handleRemoveFile = () => {
     setFiles([]);
-    offlineDb.clearDraft().catch((e) => console.warn("IndexedDB clear draft:", e));
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      handleAddFiles(e.dataTransfer.files);
-    }
+    offlineDb.clearDraft().catch(() => {});
   };
 
   const handleTransfer = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
 
     if (files.length === 0) {
-      setErrorMessage("Please select at least one file to transfer.");
+      setErrorMessage("Please select an architectural drawing, contract, or BIM file.");
       return;
     }
     if (!agreedTerms) {
-      setErrorMessage("Please accept the Terms & Conditions to generate your link.");
+      setErrorMessage("Please accept the Terms & 5-Day Auto-Purge Policy.");
       return;
     }
 
     setErrorMessage("");
     setIsUploading(true);
-    setUploadProgress(15);
+    setUploadProgress(20);
 
-    const progressTimer = setInterval(() => {
-      setUploadProgress((prev) => (prev >= 85 ? 85 : prev + 15));
-    }, 80);
+    const timer = setInterval(() => {
+      setUploadProgress((p) => (p >= 85 ? 85 : p + 15));
+    }, 90);
 
     try {
       const primaryFile = files[0];
 
-      // Pure client isolation encryption
       const key = await cryptoEngine.generateKey();
-      const exportedKeyBase64 = await cryptoEngine.exportKeyToBase64(key);
+      const exportedKey = await cryptoEngine.exportKeyToBase64(key);
       const encryptedPackage = await cryptoEngine.encryptFile(primaryFile, key);
 
-      // Store in offline vault
-      await offlineDb.addPendingUpload(primaryFile, {
-        tags: ["secured", "tamper-proof"],
-        customNotes: title.trim(),
-      });
-
-      // Upload protected package
       const res = await api.uploadEncryptedPackage({
         encryptedBlob: encryptedPackage.encryptedBlob,
         ivHex: encryptedPackage.ivHex,
@@ -280,20 +303,20 @@ export function App() {
         originalSize: encryptedPackage.originalSize,
         mimeType: encryptedPackage.mimeType,
         checksumSha256: encryptedPackage.checksumSha256,
-        senderName: senderName.trim(),
-        title: title.trim(),
+        senderName: senderName.trim() || "Project Manager",
+        title: title.trim() || "Submittal Package",
         message: message.trim(),
       });
 
-      clearInterval(progressTimer);
+      clearInterval(timer);
       setUploadProgress(100);
 
       const baseDownloadUrl = res.direct_download_url.startsWith("http")
         ? res.direct_download_url
         : `${window.location.origin}/d/${res.download_key}`;
-      const protectedLink = `${baseDownloadUrl}#key=${exportedKeyBase64}`;
+      const protectedLink = `${baseDownloadUrl}#key=${exportedKey}`;
 
-      const sender = res.sender_name || senderName.trim() || "DocuVault User";
+      const sender = res.sender_name || senderName.trim() || "Project Superintendent";
       const t = title.trim() || primaryFile.name;
       const exp = res.expires_at || new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -307,39 +330,24 @@ export function App() {
         JSON.stringify({ link: protectedLink, sender, title: t, expiresAt: exp })
       );
 
-      setIsUploading(false);
       offlineDb.clearDraft().catch(() => {});
+      setIsUploading(false);
       setView("success");
     } catch (err) {
-      clearInterval(progressTimer);
+      clearInterval(timer);
       setIsUploading(false);
-      setErrorMessage(err.message || "Transfer preparation failed. Please try again.");
+      setErrorMessage(err.message || "Submittal transfer failed. Please try again.");
     }
   };
 
-  const handleCopyLink = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
+  const handleCopyLink = () => {
     if (!resultLink) return;
     navigator.clipboard.writeText(resultLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
   };
 
-  const formatExpiry = (iso) => {
-    if (!iso) {
-      const d = new Date();
-      d.setDate(d.getDate() + 5);
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    }
-    return new Date(iso).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
-
-  const handleReset = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
+  const handleResetToMain = () => {
     localStorage.removeItem(STORAGE_KEY);
     offlineDb.clearDraft().catch(() => {});
     setFiles([]);
@@ -353,21 +361,16 @@ export function App() {
     setResultLink("");
     setCopied(false);
     setView("upload");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleRegisterSubmit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setRegError("");
-
-    if (!regName.trim()) {
-      setRegError("Please enter your name.");
+    if (!regName.trim() || !regEmail.trim() || !regEmail.includes("@")) {
+      setRegError("Please enter your full name and valid email address.");
       return;
     }
-    if (!regEmail.trim() || !regEmail.includes("@")) {
-      setRegError("Please enter a valid email address.");
-      return;
-    }
-
     setRegLoading(true);
     try {
       const res = await api.registerUser({ name: regName.trim(), email: regEmail.trim() });
@@ -377,172 +380,125 @@ export function App() {
       setRegLoading(false);
     } catch (err) {
       setRegLoading(false);
-      setRegError(err.message || "Registration failed. Please try again.");
+      setRegError(err.message || "Registration failed.");
     }
   };
 
   const handleNewsletterSubmit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setNewsletterError("");
-
     if (!newsletterEmail.trim() || !newsletterEmail.includes("@")) {
       setNewsletterError("Please enter a valid email address.");
       return;
     }
-
     try {
       await api.subscribeNewsletter(newsletterEmail.trim());
       setNewsletterSuccess(true);
       setNewsletterEmail("");
     } catch (err) {
-      setNewsletterError(err.message || "Could not subscribe. Please try again.");
+      setNewsletterError(err.message || "Could not subscribe.");
     }
   };
 
+  const formatExpiry = (iso) => {
+    if (!iso) {
+      const d = new Date();
+      d.setDate(d.getDate() + 5);
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+    return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  };
+
   const shareText = encodeURIComponent(
-    `${resultSender || "I"} sent you a document via DocuVault. Download directly here: ${resultLink}`
+    `Project submittal from ${resultSender || "Contractor"}: ${resultTitle}. Download securely on your phone or tablet: ${resultLink}`
   );
   const shareUrl = encodeURIComponent(resultLink);
 
-  const directApps = [
-    {
-      name: "Gmail",
-      component: GmailIcon,
-      href: `mailto:?subject=${encodeURIComponent(resultTitle || "Document from " + resultSender)}&body=${shareText}`,
-    },
-    {
-      name: "Telegram",
-      component: TelegramIcon,
-      href: `https://t.me/share/url?url=${shareUrl}&text=${shareText}`,
-    },
-    {
-      name: "WhatsApp",
-      component: WhatsAppIcon,
-      href: `https://api.whatsapp.com/send?text=${shareText}`,
-    },
-    {
-      name: "Facebook",
-      component: FacebookIcon,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
-    },
-    {
-      name: "LinkedIn",
-      component: LinkedinIcon,
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
-    },
-    {
-      name: "X",
-      component: XIcon,
-      href: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`,
-    },
-  ];
-
   return (
-    <div
-      onDragOver={handleDragOver}
-      onDrop={handleDrop}
-      className="min-h-screen bg-[#f8fafc] text-[#0f172a] font-sans selection:bg-[#005cb9] selection:text-white"
-    >
-      {/* 1. TOP NAVBAR (MOBILE & DESKTOP OPTIMIZED) */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-12 py-3.5 sm:py-4">
+    <div className="min-h-screen bg-[#0d041e] text-slate-100 font-sans selection:bg-[#ffc72c] selection:text-[#130032]">
+      
+      {/* 1. TOP SUBLIME NAVBAR */}
+      <header className="sticky top-0 z-40 bg-[#130032]/90 backdrop-blur-md border-b border-amber-400/20 px-4 sm:px-12 py-3.5 sm:py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div onClick={handleReset} className="cursor-pointer">
-            <DocuSignStyleLogo />
+          <div onClick={handleResetToMain} className="cursor-pointer">
+            <DocuVaultLogo />
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-            <a href="#how-it-works" className="hover:text-[#005cb9] transition">
-              Products
+          <nav className="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-bold text-slate-300">
+            <a href="#construction" className="hover:text-[#ffc72c] transition flex items-center gap-1">
+              <HardHat className="w-3.5 h-3.5 text-[#ffc72c]" />
+              <span>Construction Blueprints</span>
             </a>
-            <a href="#privacy" className="hover:text-[#005cb9] transition">
-              Our Privacy Advantage
+            <a href="#integrations" className="hover:text-[#ffc72c] transition">
+              Integrations
             </a>
-            <a href="#testimonials" className="hover:text-[#005cb9] transition">
-              Why DocuVault
+            <a href="#privacy" className="hover:text-[#ffc72c] transition">
+              Job Site Security
             </a>
-            <a href="#newsletter" className="hover:text-[#005cb9] transition">
-              Newsletter
+            <a href="#testimonials" className="hover:text-[#ffc72c] transition">
+              General Contractors
             </a>
-            <a href="#about" className="hover:text-[#005cb9] transition">
-              Company
+            <a href="#newsletter" className="hover:text-[#ffc72c] transition">
+              Updates
             </a>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
             {registeredUser ? (
-              <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] sm:text-xs font-bold border border-emerald-200 truncate max-w-[130px] sm:max-w-none">
-                <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
-                <span className="truncate">{registeredUser.name}</span>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold border border-amber-400/30">
+                <User className="w-3.5 h-3.5 text-amber-400" />
+                <span className="truncate max-w-[120px]">{registeredUser.name}</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => { setShowRegisterModal(true); setRegSuccess(false); setRegError(""); }}
-                className="hidden sm:inline-block px-3 py-1.5 text-xs font-bold text-[#130032] hover:text-[#005cb9] transition cursor-pointer"
+                className="hidden sm:inline-block px-3.5 py-1.5 text-xs font-bold text-slate-200 hover:text-[#ffc72c] transition cursor-pointer"
               >
-                Sign Up Free
+                Contractor Sign Up
               </button>
             )}
 
             <button
               type="button"
-              onClick={() => { setView("upload"); setMobileMenuOpen(false); }}
-              className="px-3.5 sm:px-4 py-2 rounded-full bg-[#130032] hover:bg-[#005cb9] text-white text-xs font-bold transition shadow-sm cursor-pointer"
+              onClick={handleResetToMain}
+              className="px-4 py-2 rounded-full bg-[#ffc72c] hover:bg-[#ffb703] text-[#130032] text-xs font-extrabold transition shadow-md shadow-amber-400/20 cursor-pointer flex items-center gap-1.5"
             >
-              Deposit File
+              <Plus className="w-3.5 h-3.5 stroke-[3]" />
+              <span>Send Submittal</span>
             </button>
 
-            {/* Mobile Menu Toggle Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100"
-              aria-label="Toggle navigation"
+              className="lg:hidden p-2 text-slate-300 hover:text-white rounded-lg"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden pt-4 pb-3 border-t border-slate-100 mt-3 space-y-3">
-            <a
-              href="#privacy"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold text-slate-700 py-1.5"
-            >
-              Our Privacy Advantage
+          <div className="lg:hidden pt-4 pb-3 border-t border-slate-800 mt-3 space-y-3 text-xs font-bold text-slate-300">
+            <a href="#construction" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Construction & Blueprints
             </a>
-            <a
-              href="#testimonials"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold text-slate-700 py-1.5"
-            >
-              Why DocuVault
+            <a href="#integrations" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Cloud Integrations
             </a>
-            <a
-              href="#newsletter"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold text-slate-700 py-1.5"
-            >
-              Newsletter
+            <a href="#privacy" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Job Site Security
             </a>
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold text-slate-700 py-1.5"
-            >
-              Company
+            <a href="#testimonials" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Contractor Reviews
             </a>
             {!registeredUser && (
               <button
                 type="button"
                 onClick={() => { setShowRegisterModal(true); setMobileMenuOpen(false); }}
-                className="w-full text-left text-sm font-bold text-[#005cb9] py-2"
+                className="w-full text-left text-amber-400 font-bold py-2"
               >
-                Sign Up Free &bull; No Credit Card
+                Free Contractor Sign Up (No Card)
               </button>
             )}
           </div>
@@ -550,55 +506,65 @@ export function App() {
       </header>
 
       {/* ========================================================================= */}
-      {/* VIEW 1: DOCUSIGN HERO & FULL MAIN HOMEPAGE                                */}
+      {/* VIEW 1: SUBLIME CONSTRUCTION & ENGINEERING HOMEPAGE                       */}
       {/* ========================================================================= */}
       {view === "upload" && (
-        <div className="space-y-14 sm:space-y-20 pb-20">
+        <div className="space-y-20 pb-20">
+          
           {/* HERO SECTION */}
-          <section className="relative px-4 sm:px-12 pt-6 sm:pt-12 lg:pt-16 max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-              {/* LEFT: HEADLINE + DEPOSIT BOX */}
-              <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
-                  <Shield className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>100% Free to Use &bull; No Hidden Charges</span>
+          <section className="relative px-4 sm:px-12 pt-8 sm:pt-14 lg:pt-20 max-w-7xl mx-auto">
+            {/* Subtle Architectural Grid Pattern in Background */}
+            <div className="absolute inset-0 bg-[radial-gradient(#382668_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center relative z-10">
+              
+              {/* LEFT: HEADLINE + DEPOSIT VAULT */}
+              <div className="lg:col-span-6 space-y-6">
+                
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-extrabold tracking-wide">
+                    <HardHat className="w-3.5 h-3.5 text-amber-400" />
+                    <span>ENGINEERED FOR CONSTRUCTION & JOB SITES</span>
+                  </div>
+                  <TrustpilotBadge />
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#130032] tracking-tight leading-[1.15]">
-                  The effortless way for teams to send files.
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+                  The secure vault for blueprints, CAD specs & construction teams.
                 </h1>
 
-                <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Deliver contracts, design deliverables, and business proposals up to 5 MB for free. Files auto-purge in 5 days with instant direct downloads.
+                <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+                  Transfer architectural drawings, BIM models, change orders, and subcontracts up to 5 MB for free. Automatically purges in 5 days so crews never build from outdated revisions.
                 </p>
 
-                {/* DEPOSIT BOX (TOUCH & MOBILE OPTIMIZED) */}
-                <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-900/5 border border-slate-200/80 space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                {/* SUBLIME DEPOSIT VAULT CARD */}
+                <div className="bg-[#180a33] rounded-3xl p-5 sm:p-8 shadow-2xl border border-amber-400/30 space-y-4 relative overflow-hidden backdrop-blur-xl">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-700/60">
                     <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
-                      <span className="font-bold text-xs uppercase tracking-wider text-slate-900">
-                        Deposit Vault (Free Tier)
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></div>
+                      <span className="font-extrabold text-xs uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                        <Compass className="w-3.5 h-3.5" />
+                        <span>Job Site Dispatch Vault</span>
                       </span>
                     </div>
-                    <span className="text-xs font-extrabold text-[#005cb9] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
-                      Free 5 MB Limit
+                    <span className="text-xs font-extrabold text-slate-900 bg-[#ffc72c] px-3 py-1 rounded-full shadow-sm">
+                      Free 5 MB Submittals
                     </span>
                   </div>
 
                   {isUploading ? (
                     <div className="py-8 text-center space-y-4">
-                      <div className="text-4xl font-extrabold text-[#005cb9]">
+                      <div className="text-4xl font-extrabold text-[#ffc72c]">
                         {uploadProgress}%
                       </div>
-                      <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
                         <div
-                          className="bg-[#005cb9] h-full transition-all duration-200 rounded-full"
+                          className="bg-gradient-to-r from-amber-400 to-yellow-300 h-full transition-all duration-200 rounded-full"
                           style={{ width: `${uploadProgress}%` }}
                         ></div>
                       </div>
-                      <p className="text-xs text-slate-500 font-medium">
-                        Securing your file and generating your 5-day transfer link...
+                      <p className="text-xs text-slate-400 font-medium">
+                        Encrypting drawings and preparing 5-day contractor dispatch link...
                       </p>
                     </div>
                   ) : (
@@ -617,16 +583,16 @@ export function App() {
                       {files.length === 0 ? (
                         <div
                           onClick={() => fileInputRef.current?.click()}
-                          className="group border-2 border-dashed border-slate-200 hover:border-[#005cb9] p-6 sm:p-7 rounded-2xl text-center cursor-pointer bg-slate-50/50 hover:bg-blue-50/20 transition-all active:scale-[0.99]"
+                          className="group border-2 border-dashed border-amber-400/40 hover:border-amber-400 p-6 sm:p-8 rounded-2xl text-center cursor-pointer bg-slate-900/60 hover:bg-amber-400/5 transition-all"
                         >
-                          <div className="w-12 h-12 rounded-2xl bg-[#005cb9] text-white flex items-center justify-center mx-auto mb-3 shadow-md shadow-blue-500/20 group-hover:scale-110 transition">
-                            <Plus className="w-6 h-6 stroke-[2.5]" />
+                          <div className="w-12 h-12 rounded-2xl bg-amber-400 text-[#130032] flex items-center justify-center mx-auto mb-3 shadow-lg shadow-amber-400/20 group-hover:scale-110 transition">
+                            <Plus className="w-6 h-6 stroke-[3]" />
                           </div>
-                          <div className="font-bold text-sm text-[#130032]">
-                            Tap or click to select files
+                          <div className="font-extrabold text-sm sm:text-base text-white">
+                            Tap or click to select Blueprints, CAD & Specs
                           </div>
                           <div className="text-xs text-slate-400 mt-1">
-                            Contracts, presentations, archives or media (max 5 MB)
+                            PDF, DWG, DXF, XLSX, DOCX, BIM packages (up to 5 MB free)
                           </div>
                         </div>
                       ) : (
@@ -635,36 +601,35 @@ export function App() {
                             <button
                               type="button"
                               onClick={() => fileInputRef.current?.click()}
-                              className="font-bold text-[#005cb9] hover:underline flex items-center gap-1 cursor-pointer min-h-[32px]"
+                              className="font-extrabold text-[#ffc72c] hover:underline flex items-center gap-1 cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" />
-                              <span>Replace file</span>
+                              <span>Replace drawing</span>
                             </button>
-                            <span className="text-slate-500 font-medium">
+                            <span className="text-slate-400 font-medium">
                               {formatSize(totalBytes)} / 5 MB
                             </span>
                           </div>
 
-                          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between text-xs">
+                          <div className="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700 flex items-center justify-between text-xs">
                             <div className="flex flex-col gap-0.5 truncate pr-2">
                               <div className="flex items-center gap-2 truncate">
-                                <File className="w-4 h-4 text-[#005cb9] shrink-0" />
-                                <span className="truncate font-semibold text-slate-800">
+                                <FileText className="w-4 h-4 text-[#ffc72c] shrink-0" />
+                                <span className="truncate font-bold text-white">
                                   {files[0].name}
                                 </span>
                                 <span className="text-[10px] text-slate-400 shrink-0">
                                   ({formatSize(files[0].size)})
                                 </span>
                               </div>
-                              <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1 pl-6">
-                                ⚡ Stored in local browser IndexedDB
+                              <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1 pl-6">
+                                ⚡ Stored offline in IndexedDB (Safe from site Wi-Fi drops)
                               </span>
                             </div>
                             <button
                               type="button"
-                              onClick={() => handleRemoveFile(0)}
-                              className="text-slate-400 hover:text-rose-600 p-1.5 cursor-pointer"
-                              aria-label="Remove file"
+                              onClick={handleRemoveFile}
+                              className="text-slate-400 hover:text-rose-400 p-1.5 cursor-pointer"
                             >
                               <X className="w-4 h-4" />
                             </button>
@@ -673,124 +638,122 @@ export function App() {
                       )}
 
                       {errorMessage && (
-                        <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded-xl leading-relaxed">
+                        <div className="p-3 bg-rose-950/80 border border-rose-600/60 text-rose-200 text-xs rounded-xl">
                           {errorMessage}
                         </div>
                       )}
 
-                      {/* Inputs with 16px font to prevent mobile auto-zoom */}
+                      {/* Input fields */}
                       <div className="space-y-2.5">
                         <input
                           type="text"
                           value={senderName}
                           onChange={(e) => setSenderName(e.target.value)}
-                          placeholder="Your name or business name"
-                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-50 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-[#005cb9] transition"
+                          placeholder="Superintendent / General Contractor Name"
+                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400 transition placeholder-slate-500"
                         />
                         <input
                           type="text"
                           value={title}
                           onChange={(e) => setTitle(e.target.value)}
-                          placeholder="Document title (optional)"
-                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-50 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-[#005cb9] transition"
+                          placeholder="Project / Sheet Title (e.g. Structural Revision A-102)"
+                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400 transition placeholder-slate-500"
                         />
                         <textarea
                           rows={2}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          placeholder="Message for recipient (optional)"
-                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-50 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-[#005cb9] transition resize-none"
+                          placeholder="Job site notes or instructions for subcontractors..."
+                          className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400 transition resize-none placeholder-slate-500"
                         />
                       </div>
 
                       {/* Terms */}
                       <div className="pt-1">
-                        <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-600 select-none">
+                        <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-300 select-none">
                           <input
                             type="checkbox"
                             checked={agreedTerms}
                             onChange={(e) => setAgreedTerms(e.target.checked)}
-                            className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#005cb9] focus:ring-[#005cb9] cursor-pointer shrink-0"
+                            className="mt-0.5 w-4 h-4 rounded border-slate-600 text-[#ffc72c] focus:ring-[#ffc72c] cursor-pointer shrink-0"
                           />
                           <span className="leading-snug">
                             I accept the{" "}
                             <button
                               type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                setShowTermsModal(true);
-                              }}
-                              className="text-[#005cb9] underline font-bold cursor-pointer"
+                              onClick={() => setShowTermsModal(true)}
+                              className="text-[#ffc72c] underline font-bold cursor-pointer"
                             >
                               Terms of Service
                             </button>{" "}
-                            & 5-day safe auto-purge policy.
+                            & 5-day revision auto-purge protocol.
                           </span>
                         </label>
                       </div>
 
-                      {/* DOCUSIGN PRIMARY BUTTON (52px MIN HEIGHT FOR THUMB TAP) */}
+                      {/* PRIMARY SUBMITTAL DISPATCH BUTTON */}
                       <button
                         type="button"
                         disabled={files.length === 0 || !agreedTerms || isUploading}
                         onClick={handleTransfer}
-                        className={`w-full min-h-[52px] py-3.5 sm:py-4 rounded-full font-extrabold text-sm uppercase tracking-wider text-[#130032] transition shadow-lg flex items-center justify-center gap-2 cursor-pointer ${
+                        className={`w-full min-h-[52px] py-4 rounded-full font-extrabold text-sm uppercase tracking-wider text-[#130032] transition shadow-xl flex items-center justify-center gap-2 cursor-pointer ${
                           files.length === 0 || !agreedTerms || isUploading
-                            ? "bg-slate-200 text-slate-400 cursor-not-allowed shadow-none"
-                            : "bg-[#ffc72c] hover:bg-[#ffb703] active:scale-[0.98] shadow-[#ffc72c]/25"
+                            ? "bg-slate-700 text-slate-500 cursor-not-allowed shadow-none"
+                            : "bg-[#ffc72c] hover:bg-[#ffb703] active:scale-[0.98] shadow-amber-400/25"
                         }`}
                       >
-                        <span>Generate 5-Day Link</span>
+                        <Compass className="w-4 h-4 text-[#130032]" />
+                        <span>Generate 5-Day Job Site Link</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
 
                       <div className="text-center text-[11px] text-slate-400 font-medium">
-                        100% Free &bull; 5-Day Expiration &bull; Direct recipient delivery
+                        100% Free &bull; Automatic 5-day expiration &bull; Opens on iPhone & Android job site tablets
                       </div>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* RIGHT: COLLABORATIVE OFFICE HERO VISUAL */}
+              {/* RIGHT: HIGH-RES CONSTRUCTION & BLUEPRINT HERO VISUAL */}
               <div className="lg:col-span-6 relative mt-4 lg:mt-0">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900 group">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-amber-400/30 bg-slate-900 group">
                   <img
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
-                    alt="Corporate Team Collaboration"
-                    className="w-full h-[320px] sm:h-[480px] lg:h-[520px] object-cover object-center opacity-90 group-hover:scale-105 transition duration-700"
+                    src="https://images.unsplash.com/photo-1541888946425-d0fbb186156f?auto=format&fit=crop&w=1200&q=80"
+                    alt="Engineers reviewing blueprints on modern construction site"
+                    className="w-full h-[360px] sm:h-[500px] lg:h-[560px] object-cover object-center opacity-90 group-hover:scale-105 transition duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#130032]/85 via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d041e] via-[#130032]/40 to-transparent"></div>
 
-                  {/* FLOATING STATUS CARDS */}
-                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 space-y-2.5 sm:space-y-3">
-                    <div className="p-3 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md shadow-lg border border-white/40 ds-float-1 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 sm:gap-3">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm sm:text-base">
-                          🛡️
+                  {/* FLOATING JOB SITE STATUS BADGES */}
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 space-y-3">
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#130032]/95 backdrop-blur-md shadow-xl border border-amber-400/40 text-white flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#130032] flex items-center justify-center font-extrabold text-base">
+                          🏗️
                         </div>
                         <div>
-                          <h4 className="font-extrabold text-[11px] sm:text-xs text-[#130032]">Protected File Delivery</h4>
-                          <p className="text-[10px] sm:text-[11px] text-slate-500">Pure client-side isolation</p>
+                          <h4 className="font-extrabold text-xs sm:text-sm text-white">Active Job Site Blueprint Submittal</h4>
+                          <p className="text-[10px] sm:text-xs text-amber-200">Architectural, MEP & Structural Specs</p>
                         </div>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">
-                        Verified
+                      <span className="text-[10px] sm:text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-500/40">
+                        Tamper-Proof
                       </span>
                     </div>
 
-                    <div className="p-3 sm:p-4 rounded-2xl bg-[#130032]/95 backdrop-blur-md shadow-lg border border-slate-700/60 text-white ds-float-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 sm:gap-3">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#ffc72c] text-[#130032] flex items-center justify-center font-bold text-sm">
-                          🔒
+                    <div className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 backdrop-blur-md shadow-lg border border-slate-700 text-white flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                          📱
                         </div>
                         <div>
-                          <h4 className="font-extrabold text-[11px] sm:text-xs text-white">5-Day Auto-Purge</h4>
-                          <p className="text-[10px] sm:text-[11px] text-slate-300">Files erased after 5 days</p>
+                          <h4 className="font-bold text-[11px] sm:text-xs text-slate-200">Tablet & Phone Streaming</h4>
+                          <p className="text-[10px] text-slate-400">iOS Files & Android Downloads Ready</p>
                         </div>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-bold text-[#ffc72c] bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">
-                        Automated
+                      <span className="text-[10px] font-bold text-[#ffc72c] bg-amber-400/10 px-2 py-0.5 rounded">
+                        5-Day Purge
                       </span>
                     </div>
                   </div>
@@ -799,94 +762,232 @@ export function App() {
             </div>
           </section>
 
-          {/* 2. TRUST & PROOF METRICS BAR */}
-          <section className="bg-white border-y border-slate-200/70 py-8 sm:py-12 px-4 sm:px-12">
-            <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
-              <p className="text-center text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest">
-                100% Free Forever &bull; No Hidden Charges &bull; Works on iPhone, Android & Desktop
-              </p>
+          {/* 2. CLOUD INTEGRATIONS LOGO BAR (GOOGLE, SHAREPOINT, ONEDRIVE, DROPBOX) */}
+          <section id="integrations" className="bg-[#14062c] border-y border-amber-400/20 py-12 px-4 sm:px-12">
+            <div className="max-w-7xl mx-auto space-y-8">
+              <div className="text-center space-y-2">
+                <span className="text-[10px] sm:text-xs font-extrabold text-[#ffc72c] uppercase tracking-widest">
+                  ENTERPRISE CONSTRUCTION INTEGRATIONS
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                  Seamlessly Dispatches Alongside Your Construction Software
+                </h3>
+              </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
-                <div className="space-y-1">
-                  <div className="text-2xl sm:text-4xl font-extrabold text-[#130032]">$0.00</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Zero Hidden Charges</div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 items-center justify-items-center">
+                
+                {/* Google Drive */}
+                <div className="flex items-center gap-3 bg-white/5 border border-slate-700/60 hover:border-amber-400/60 p-4 rounded-2xl w-full max-w-[240px] justify-center transition">
+                  <GoogleDriveLogo />
+                  <div className="text-left">
+                    <div className="font-extrabold text-xs text-white">Google Drive</div>
+                    <div className="text-[10px] text-slate-400">Workspace Files</div>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-2xl sm:text-4xl font-extrabold text-[#005cb9]">5 Days</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Automated Expiration</div>
+
+                {/* Microsoft SharePoint */}
+                <div className="flex items-center gap-3 bg-white/5 border border-slate-700/60 hover:border-amber-400/60 p-4 rounded-2xl w-full max-w-[240px] justify-center transition">
+                  <SharePointLogo />
+                  <div className="text-left">
+                    <div className="font-extrabold text-xs text-white">SharePoint</div>
+                    <div className="text-[10px] text-slate-400">Enterprise BIM Docs</div>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-2xl sm:text-4xl font-extrabold text-[#130032]">5 MB</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Free Transfer Limit</div>
+
+                {/* Microsoft OneDrive */}
+                <div className="flex items-center gap-3 bg-white/5 border border-slate-700/60 hover:border-amber-400/60 p-4 rounded-2xl w-full max-w-[240px] justify-center transition">
+                  <OneDriveLogo />
+                  <div className="text-left">
+                    <div className="font-extrabold text-xs text-white">OneDrive</div>
+                    <div className="text-[10px] text-slate-400">Microsoft 365 Sync</div>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-2xl sm:text-4xl font-extrabold text-emerald-600">100%</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Frictionless Delivery</div>
+
+                {/* Dropbox */}
+                <div className="flex items-center gap-3 bg-white/5 border border-slate-700/60 hover:border-amber-400/60 p-4 rounded-2xl w-full max-w-[240px] justify-center transition">
+                  <DropboxLogo />
+                  <div className="text-left">
+                    <div className="font-extrabold text-xs text-white">Dropbox</div>
+                    <div className="text-[10px] text-slate-400">Design Deliverables</div>
+                  </div>
                 </div>
+
               </div>
             </div>
           </section>
 
-          {/* 3. PROPRIETARY PRIVACY & ANTI-TAMPER STORY */}
-          <section id="privacy" className="px-4 sm:px-12 max-w-7xl mx-auto space-y-8 sm:space-y-12">
+          {/* 3. CONSTRUCTION WORKFLOWS & BLUEPRINTS BREAKDOWN */}
+          <section id="construction" className="px-4 sm:px-12 max-w-7xl mx-auto space-y-12">
             <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <span className="text-xs font-bold text-[#005cb9] uppercase tracking-wider">
-                The DocuVault Secret
-              </span>
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#130032] tracking-tight">
-                Why DocuVault is Radically Different
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 text-amber-300 text-xs font-extrabold">
+                <Ruler className="w-3.5 h-3.5" />
+                <span>FIELD-PROVEN WORKFLOWS</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Built for High-Stakes Construction Projects
               </h2>
-              <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                Most cloud drives and transfer services store your documents in readable form on their servers where staff, automated bots, and hosts can inspect them. DocuVault was engineered around a proprietary client-first isolation architecture that guarantees unbreakable privacy.
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Construction schedules cannot afford email bounce errors, file size limits, or corrupted drawings. DocuVault delivers mission-critical files straight into the hands of field crews.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm ds-card-hover space-y-3 sm:space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-lg">
-                  <Key className="w-6 h-6" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              
+              {/* Feature 1 */}
+              <div className="bg-[#180a33] p-8 rounded-3xl border border-slate-700/80 hover:border-amber-400/50 shadow-xl space-y-4 transition group">
+                <div className="w-12 h-12 rounded-2xl bg-amber-400 text-[#130032] flex items-center justify-center font-extrabold text-xl group-hover:scale-110 transition">
+                  📐
                 </div>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#130032]">1. True Client Isolation</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Your files never exist in readable format on any cloud server or hosting environment. They are sealed directly inside your device memory before transmission, ensuring complete independence from third parties.
+                <h3 className="text-lg font-extrabold text-white">1. Blueprint & CAD Submittals</h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Send high-resolution architectural revisions, MEP engineering schematics, and DWG/PDF sheets directly to subcontractors and site managers with zero delay.
                 </p>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm ds-card-hover space-y-3 sm:space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#005cb9] flex items-center justify-center font-extrabold text-lg">
-                  <Lock className="w-6 h-6" />
+              {/* Feature 2 */}
+              <div className="bg-[#180a33] p-8 rounded-3xl border border-slate-700/80 hover:border-amber-400/50 shadow-xl space-y-4 transition group">
+                <div className="w-12 h-12 rounded-2xl bg-blue-500 text-white flex items-center justify-center font-extrabold text-xl group-hover:scale-110 transition">
+                  📑
                 </div>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#130032]">2. Unbreakable Anti-Tamper Seal</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Every deposit is protected by our cryptographic integrity seal. If a hosting server, proxy, or intermediary modifies even a single bit of your file, the system detects the alteration and instantly aborts delivery.
+                <h3 className="text-lg font-extrabold text-white">2. Change Orders & Lien Waivers</h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Exchange signed subcontracts, pay applications, and lien releases with tamper-verified proof that files were not modified during transmission.
                 </p>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm ds-card-hover space-y-3 sm:space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#d97706] flex items-center justify-center font-extrabold text-lg">
-                  <Clock className="w-6 h-6" />
+              {/* Feature 3 */}
+              <div className="bg-[#180a33] p-8 rounded-3xl border border-slate-700/80 hover:border-amber-400/50 shadow-xl space-y-4 transition group">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl group-hover:scale-110 transition">
+                  ⏱️
                 </div>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#130032]">3. Zero-Trace Ephemeral Vault</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  The safest file is the one that ceases to exist once delivered. All transfer packages and links automatically self-purge after exactly five (5) days, leaving zero persistent digital footprint.
+                <h3 className="text-lg font-extrabold text-white">3. 5-Day Version Control</h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Avoid costly construction errors caused by outdated drawings. Links expire in 5 days, ensuring trades always build against the latest verified plans.
                 </p>
+              </div>
+
+            </div>
+          </section>
+
+          {/* 4. JOB SITE PRIVACY & ANTI-TAMPER ADVANTAGE */}
+          <section id="privacy" className="px-4 sm:px-12 max-w-7xl mx-auto">
+            <div className="bg-gradient-to-br from-[#1b0a3a] to-[#250d4f] rounded-3xl p-8 sm:p-14 border border-amber-400/30 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 text-amber-300 text-xs font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Job Site Confidentiality</span>
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  Why Construction Executives Trust DocuVault
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Proprietary bids, structural engineering specs, and financial subcontracts contain sensitive trade data. DocuVault isolates your files inside browser memory before sending, rendering cloud intermediaries completely blind to your confidential plans.
+                </p>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm text-slate-200">
+                <div className="flex items-start gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/10">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-extrabold text-white">Client-Side Drawing Protection:</span> Files are secured in memory before network dispatch.
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/10">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-extrabold text-white">Tamper-Proof Integrity Check:</span> If any bit is corrupted or modified, delivery halts instantly.
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/10">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-extrabold text-white">Offline IndexedDB Resilience:</span> Job site Wi-Fi drops won't lose your upload draft.
+                  </div>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* 4. NEWSLETTER SIGNUP SECTION */}
-          <section id="newsletter" className="px-4 sm:px-12 max-w-7xl mx-auto">
-            <div className="bg-gradient-to-br from-[#130032] to-[#1e1040] text-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
-              <div className="space-y-2 max-w-xl text-center md:text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#ffc72c] text-xs font-bold">
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>DocuVault Newsletter</span>
+          {/* 5. TESTIMONIALS FROM GENERAL CONTRACTORS & ARCHITECTS */}
+          <section id="testimonials" className="bg-[#14062c] py-16 px-4 sm:px-12 border-y border-amber-400/20">
+            <div className="max-w-7xl mx-auto space-y-12">
+              <div className="text-center space-y-3 max-w-2xl mx-auto">
+                <TrustpilotBadge />
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  Trusted by Over 500+ General Contractors
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div className="bg-[#180a33] p-7 rounded-3xl border border-slate-700 shadow-lg space-y-5 flex flex-col justify-between">
+                  <p className="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+                    "We dispatch over 40 structural drawing sets a week across 5 commercial job sites. DocuVault streams directly to iPads without requiring subcontractors to install any software."
+                  </p>
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                      alt="Tom Gallagher"
+                      className="w-11 h-11 rounded-full object-cover border border-amber-400"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-xs text-white">Tom Gallagher</h4>
+                      <p className="text-[10px] text-amber-300">Senior Project Manager, Apex Commercial Build</p>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight">
-                  Get security advisories & product updates.
+
+                <div className="bg-[#180a33] p-7 rounded-3xl border border-slate-700 shadow-lg space-y-5 flex flex-col justify-between">
+                  <p className="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+                    "The 5-day expiration prevents our framing trades from accidentally reading superseded architectural revisions. It saves us thousands in rework."
+                  </p>
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                      alt="Elena Rostova"
+                      className="w-11 h-11 rounded-full object-cover border border-amber-400"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-xs text-white">Elena Rostova, AIA</h4>
+                      <p className="text-[10px] text-amber-300">Lead Architect, Horizon Design Studio</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-[#180a33] p-7 rounded-3xl border border-slate-700 shadow-lg space-y-5 flex flex-col justify-between">
+                  <p className="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+                    "Zero spam, zero popups, and 100% free with no surprise charges. Works alongside our Microsoft SharePoint and Google Drive folders flawlessly."
+                  </p>
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+                      alt="Carlos Mendez"
+                      className="w-11 h-11 rounded-full object-cover border border-amber-400"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-xs text-white">Carlos Mendez</h4>
+                      <p className="text-[10px] text-amber-300">Operations Director, Mendez Civil Engineering</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* 6. NEWSLETTER SUBSCRIPTION */}
+          <section id="newsletter" className="px-4 sm:px-12 max-w-7xl mx-auto">
+            <div className="bg-gradient-to-br from-[#180a33] to-[#200c42] rounded-3xl p-6 sm:p-12 shadow-2xl border border-amber-400/30 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="space-y-2 max-w-xl text-center md:text-left">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 text-amber-300 text-xs font-bold">
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Construction Tech Digest</span>
+                </div>
+                <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  Get job site security advisories & BIM transfer updates.
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300">
-                  Stay updated on new privacy features, platform improvements, and tips. No spam, ever.
+                  Stay updated on new field features, CAD drawing sharing tips, and platform upgrades.
                 </p>
               </div>
 
@@ -894,21 +995,21 @@ export function App() {
                 {newsletterSuccess ? (
                   <div className="p-4 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl flex items-center gap-3 text-emerald-200 text-xs font-semibold">
                     <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
-                    <span>Thank you for subscribing! You're on the list.</span>
+                    <span>Thank you for subscribing!</span>
                   </div>
                 ) : (
                   <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-                    <div className="flex items-center gap-1.5 sm:gap-2 bg-white/10 p-1.5 rounded-full border border-white/20">
+                    <div className="flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-full border border-slate-700">
                       <input
                         type="email"
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
-                        placeholder="Enter your email"
-                        className="bg-transparent text-white placeholder-slate-400 text-sm sm:text-xs px-3 sm:px-4 py-2 outline-none flex-1 min-w-0"
+                        placeholder="Enter work email"
+                        className="bg-transparent text-white placeholder-slate-500 text-xs px-3 sm:px-4 py-2 outline-none flex-1 min-w-0"
                       />
                       <button
                         type="submit"
-                        className="px-4 sm:px-5 py-2.5 bg-[#ffc72c] hover:bg-[#ffb703] text-[#130032] font-extrabold text-xs rounded-full transition shadow cursor-pointer shrink-0"
+                        className="px-4 sm:px-5 py-2.5 bg-[#ffc72c] hover:bg-[#ffb703] text-[#130032] font-extrabold text-xs rounded-full transition cursor-pointer shrink-0"
                       >
                         Subscribe Free
                       </button>
@@ -922,147 +1023,85 @@ export function App() {
             </div>
           </section>
 
-          {/* 5. REAL OFFICE PEOPLE & CUSTOMER STORIES */}
-          <section id="testimonials" className="bg-[#f1f5f9]/70 py-12 sm:py-16 px-4 sm:px-12 border-y border-slate-200/70">
-            <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
-              <div className="text-center space-y-3 max-w-2xl mx-auto">
-                <span className="text-xs font-bold text-[#005cb9] uppercase tracking-wider">
-                  Customer Stories
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#130032] tracking-tight">
-                  Loved by Executives, Counsel & Creatives
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div className="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4 sm:space-y-5 flex flex-col justify-between">
-                  <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                    "The client-side privacy architecture is critical for our legal agreements. We know for a fact third parties cannot inspect our documents."
-                  </p>
-                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-                    <img
-                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
-                      alt="Sarah Jenkins"
-                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm"
-                    />
-                    <div>
-                      <h4 className="font-extrabold text-xs text-[#130032]">Sarah Jenkins</h4>
-                      <p className="text-[11px] text-slate-500">Managing Legal Counsel, Apex Law</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4 sm:space-y-5 flex flex-col justify-between">
-                  <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                    "5-day expiration, instant direct downloads, and 100% free with no surprise charges. Works like a charm on iPhone and Android."
-                  </p>
-                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-                    <img
-                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-                      alt="David Chen"
-                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm"
-                    />
-                    <div>
-                      <h4 className="font-extrabold text-xs text-[#130032]">David Chen</h4>
-                      <p className="text-[11px] text-slate-500">Design Director, Hyper Creative</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4 sm:space-y-5 flex flex-col justify-between">
-                  <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                    "LiteFlash engineered the gold standard for confidential transfers: fast, reliable, and completely tamper-proof."
-                  </p>
-                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-                    <img
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-                      alt="Marcus Vance"
-                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm"
-                    />
-                    <div>
-                      <h4 className="font-extrabold text-xs text-[#130032]">Marcus Vance</h4>
-                      <p className="text-[11px] text-slate-500">VP Operations, CloudScale</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 6. ABOUT LITEFLASH & TEXAS HEADQUARTERS */}
+          {/* 7. AUSTIN, TEXAS HEADQUARTERS */}
           <section id="about" className="px-4 sm:px-12 max-w-7xl mx-auto">
-            <div className="bg-[#130032] text-white rounded-3xl p-6 sm:p-14 grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
-              <div className="space-y-3 sm:space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#ffc72c] text-xs font-bold">
+            <div className="bg-[#14062c] rounded-3xl p-6 sm:p-12 border border-amber-400/20 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
                   <span>LiteFlash Company</span>
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                  Built in Austin, Texas for confidential collaboration.
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  Built in Austin, Texas for Construction & Engineering.
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  We engineered DocuVault so that your confidential data remains completely shielded from cloud providers, local hosts, and third parties. Free to use forever with zero hidden fees.
+                  We engineered DocuVault so that confidential project blueprints and bids remain completely shielded. 100% free with no surprise charges.
                 </p>
               </div>
 
-              <div className="bg-white/10 rounded-2xl p-5 sm:p-6 space-y-3 text-xs border border-white/15">
+              <div className="bg-[#180a33] rounded-2xl p-5 space-y-2.5 text-xs border border-slate-700 text-slate-300">
                 <div className="flex items-center gap-2 text-white font-bold">
-                  <Building2 className="w-4 h-4 text-[#ffc72c]" />
+                  <Building2 className="w-4 h-4 text-amber-400" />
                   <span>Headquarters: Austin, Texas, USA</span>
                 </div>
-                <p className="text-slate-300">
-                  100 Congress Avenue, Suite 2000, Austin, TX 78701
-                </p>
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-slate-300">
+                <p>100 Congress Avenue, Suite 2000, Austin, TX 78701</p>
+                <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-slate-400">
                   <span>Inquiries: contact@liteflash.io</span>
-                  <span className="font-bold text-[#ffc72c]">100% Free Forever</span>
+                  <span className="text-[#ffc72c] font-bold">100% Free Forever</span>
                 </div>
               </div>
             </div>
           </section>
+
         </div>
       )}
 
       {/* ========================================================================= */}
-      {/* VIEW 2: "YOUR FILE IS READY!" SUCCESS SCREEN                             */}
+      {/* VIEW 2: "YOUR FILE IS READY!" SUCCESS SCREEN WITH "BACK TO HOME"         */}
       {/* ========================================================================= */}
       {view === "success" && (
-        <main className="max-w-4xl mx-auto px-4 sm:px-12 py-6 sm:py-10 space-y-6 sm:space-y-8 font-sans">
-          {/* Top Trust Ribbon */}
-          <div className="bg-[#130032] text-white p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs shadow-md text-center sm:text-left">
-            <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
-              <span>Tamper-Proof Protected Transfer &bull; 100% Free</span>
-            </div>
-            <span className="text-[#ffc72c] font-semibold text-[11px] sm:text-xs">
-              ★ Featured in Forbes Tech Review & Creative Digest
+        <main className="max-w-4xl mx-auto px-4 sm:px-12 py-8 sm:py-14 space-y-8 font-sans">
+          
+          {/* Top Return to Home Button */}
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={handleResetToMain}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition border border-white/15 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>← Back to Main Homepage</span>
+            </button>
+
+            <span className="text-xs font-bold text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30">
+              ⏱️ 5-Day Auto-Purge Active
             </span>
           </div>
 
-          {/* MAIN READY CONTAINER WITH OFFICE VISUAL */}
-          <div className="bg-white rounded-3xl p-5 sm:p-12 shadow-xl border border-slate-200/80 space-y-6 sm:space-y-8">
-            {/* Header with Photo & Checkmark */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center pb-5 sm:pb-6 border-b border-slate-100">
+          {/* MAIN READY CONTAINER */}
+          <div className="bg-[#180a33] rounded-3xl p-6 sm:p-12 shadow-2xl border border-amber-400/40 space-y-8">
+            
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 border-b border-slate-700/60">
               <div className="md:col-span-8 space-y-2 text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Transfer Successfully Ready</span>
+                  <span>Submittal Package Ready for Job Site</span>
                 </div>
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#130032] tracking-tight">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                   Your File is Ready!
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  Anyone with this link can download your file directly in high speed with tamper-verified integrity on iPhone, Android, or PC.
+                <p className="text-xs sm:text-sm text-slate-300">
+                  Share this link with your superintendents, subcontractors, or engineers for instant mobile downloading.
                 </p>
               </div>
 
               <div className="md:col-span-4 flex justify-center">
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg border-2 border-[#005cb9]">
+                <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg border-2 border-[#ffc72c]">
                   <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
-                    alt="Recipient in Office"
+                    src="https://images.unsplash.com/photo-1541888946425-d0fbb186156f?auto=format&fit=crop&w=400&q=80"
+                    alt="Engineers on Site"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-[#005cb9]/20"></div>
+                  <div className="absolute inset-0 bg-amber-400/20"></div>
                   <div className="absolute bottom-1 right-1 bg-emerald-500 text-white rounded-full p-1 shadow">
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
                   </div>
@@ -1071,30 +1110,30 @@ export function App() {
             </div>
 
             {/* DIRECT DOWNLOAD LINK BOX */}
-            <div className="space-y-3 p-4 sm:p-8 bg-slate-50 rounded-2xl">
+            <div className="space-y-3 p-5 sm:p-8 bg-slate-900/80 rounded-2xl border border-slate-700">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                <span className="font-extrabold text-[#005cb9] uppercase tracking-wider flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>DIRECT DOWNLOAD LINK</span>
+                <span className="font-extrabold text-[#ffc72c] uppercase tracking-wider flex items-center gap-1.5">
+                  <Key className="w-3.5 h-3.5" />
+                  <span>DIRECT 5-DAY JOB SITE LINK</span>
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-bold bg-[#130032] text-white px-2.5 py-0.5 rounded-full w-fit">
-                  Valid for 5 Days ({formatExpiry(expiresAt)})
+                <span className="text-[10px] sm:text-[11px] font-bold bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full w-fit">
+                  Expires {formatExpiry(expiresAt)}
                 </span>
               </div>
 
-              <div className="p-3 sm:p-4 bg-white rounded-xl text-xs sm:text-sm font-mono font-bold text-[#0f172a] break-all select-all shadow-inner border border-slate-200/60">
+              <div className="p-3.5 sm:p-4 bg-black/50 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-200 break-all select-all border border-slate-700">
                 {resultLink}
               </div>
 
-              {/* SINGLE PROMINENT COPY BUTTON (52px MIN HEIGHT) */}
+              {/* SINGLE PROMINENT COPY BUTTON */}
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className={`w-full min-h-[52px] py-3.5 sm:py-4 px-6 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider text-[#130032] transition shadow-lg flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`w-full min-h-[52px] py-4 px-6 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider text-[#130032] transition shadow-xl flex items-center justify-center gap-2 cursor-pointer ${
                     copied
                       ? "bg-emerald-500 text-white shadow-emerald-500/25"
-                      : "bg-[#ffc72c] hover:bg-[#ffb703] shadow-[#ffc72c]/25 active:scale-[0.98]"
+                      : "bg-[#ffc72c] hover:bg-[#ffb703] shadow-amber-400/25 active:scale-[0.98]"
                   }`}
                 >
                   {copied ? (
@@ -1112,311 +1151,175 @@ export function App() {
               </div>
             </div>
 
-            {/* DIRECT AUTHENTIC APP LOGOS */}
-            <div className="space-y-3 sm:space-y-4 text-center pt-2">
-              <span className="text-[11px] sm:text-xs font-extrabold text-slate-500 uppercase tracking-wider block">
-                Share Directly to Applications:
+            {/* DIRECT SHARE APPS */}
+            <div className="space-y-3 text-center pt-2">
+              <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                Share Directly to Job Site Apps:
               </span>
               <div className="flex items-center justify-center gap-4 sm:gap-8 flex-wrap">
-                {directApps.map((app) => {
-                  const Icon = app.component;
-                  return (
-                    <a
-                      key={app.name}
-                      href={app.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Share via ${app.name}`}
-                      className="p-2 transform hover:scale-120 active:scale-95 transition duration-200 cursor-pointer"
-                    >
-                      <Icon />
-                    </a>
-                  );
-                })}
+                <a href={`mailto:?subject=${encodeURIComponent(resultTitle || "Drawings")}&body=${shareText}`} target="_blank" rel="noopener noreferrer" className="p-2 transform hover:scale-120 transition">
+                  <GmailIcon />
+                </a>
+                <a href={`https://api.whatsapp.com/send?text=${shareText}`} target="_blank" rel="noopener noreferrer" className="p-2 transform hover:scale-120 transition">
+                  <WhatsAppIcon />
+                </a>
+                <a href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener noreferrer" className="p-2 transform hover:scale-120 transition">
+                  <TelegramIcon />
+                </a>
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer" className="p-2 transform hover:scale-120 transition">
+                  <LinkedinIcon />
+                </a>
               </div>
             </div>
 
-            {/* TESTIMONIALS (BORDERLESS) */}
-            <div className="p-4 sm:p-6 bg-slate-50 rounded-2xl space-y-3">
-              <h4 className="text-xs font-bold text-[#005cb9] uppercase tracking-wider">
-                Recognized by Industry Leaders:
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs text-slate-700">
-                <div className="p-3.5 sm:p-4 bg-white rounded-xl space-y-1 shadow-sm">
-                  <p className="italic">
-                    "DocuVault provides the cleanest file delivery workflow on the market—fast, direct, and private."
-                  </p>
-                  <div className="font-bold text-slate-900 text-[10px] sm:text-[11px]">&mdash; Forbes Tech Review Panel</div>
-                </div>
-                <div className="p-3.5 sm:p-4 bg-white rounded-xl space-y-1 shadow-sm">
-                  <p className="italic">
-                    "The 5-day auto-purge guarantees client confidentiality without messy server storage bills."
-                  </p>
-                  <div className="font-bold text-slate-900 text-[10px] sm:text-[11px]">&mdash; Creative Studios Alliance</div>
-                </div>
-              </div>
-            </div>
-
-            {/* ACTION CTA */}
-            <div className="pt-2">
+            {/* RETURN BUTTON */}
+            <div className="pt-4">
               <button
                 type="button"
-                onClick={handleReset}
-                className="w-full min-h-[46px] py-3 bg-slate-100 hover:bg-slate-200 rounded-full text-xs font-bold text-slate-800 transition cursor-pointer flex items-center justify-center gap-2"
+                onClick={handleResetToMain}
+                className="w-full min-h-[48px] py-3 bg-white/10 hover:bg-white/20 rounded-full text-xs font-bold text-white transition cursor-pointer flex items-center justify-center gap-2 border border-white/20"
               >
-                <RotateCcw className="w-4 h-4" />
-                <span>Deposit Another File</span>
+                <Home className="w-4 h-4" />
+                <span>Return to Main Homepage & Dispatch Another File</span>
               </button>
             </div>
+
           </div>
         </main>
       )}
 
-      {/* ========================================================================= */}
-      {/* 3. FOOTER (MOBILE OPTIMIZED)                                              */}
-      {/* ========================================================================= */}
-      <footer className="bg-[#130032] text-slate-300 text-xs px-4 sm:px-12 py-10 sm:py-14 border-t border-slate-800 mt-14 sm:mt-20">
-        <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 sm:pb-8 border-b border-slate-800">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-white text-[#130032] flex items-center justify-center font-extrabold text-sm shrink-0">
-                d
+      {/* 4. FOOTER */}
+      <footer className="bg-[#0b0319] text-slate-400 text-xs px-4 sm:px-12 py-12 border-t border-amber-400/20">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+            <div>
+              <div className="flex items-center gap-2 text-white font-extrabold text-lg">
+                <span>docuvault</span>
+                <span className="text-[10px] text-[#ffc72c] font-bold">BUILD PRO</span>
               </div>
-              <div>
-                <div className="flex items-center gap-2 text-white font-bold text-base sm:text-lg">
-                  <span>docuvault</span>
-                  <span className="text-[10px] text-[#ffc72c] font-bold">by LiteFlash</span>
-                </div>
-                <p className="text-[10px] sm:text-[11px] text-slate-400">
-                  100 Congress Ave, Suite 2000, Austin, TX 78701
-                </p>
-              </div>
+              <p className="text-[11px] text-slate-500">
+                100 Congress Ave, Suite 2000, Austin, TX 78701 &bull; contact@liteflash.io
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-4 sm:gap-6 text-slate-300 font-semibold text-xs">
-              <button
-                type="button"
-                onClick={() => { setShowRegisterModal(true); setRegSuccess(false); setRegError(""); }}
-                className="hover:text-[#ffc72c] transition cursor-pointer py-1"
-              >
-                Free Sign Up
+              <button type="button" onClick={handleResetToMain} className="hover:text-[#ffc72c] transition">
+                Main Homepage
               </button>
-              <button
-                type="button"
-                onClick={() => setShowTermsModal(true)}
-                className="hover:text-[#ffc72c] transition cursor-pointer py-1"
-              >
+              <button type="button" onClick={() => setShowTermsModal(true)} className="hover:text-[#ffc72c] transition">
                 Terms of Service
               </button>
-              <button
-                type="button"
-                onClick={() => setShowTermsModal(true)}
-                className="hover:text-[#ffc72c] transition cursor-pointer py-1"
-              >
-                Privacy Policy
+              <button type="button" onClick={() => setShowTermsModal(true)} className="hover:text-[#ffc72c] transition">
+                Job Site Privacy
               </button>
-              <a href="#newsletter" className="hover:text-[#ffc72c] transition py-1">
+              <a href="#newsletter" className="hover:text-[#ffc72c] transition">
                 Newsletter
-              </a>
-              <a href="mailto:contact@liteflash.io" className="hover:text-[#ffc72c] transition py-1">
-                contact@liteflash.io
               </a>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] sm:text-[11px] text-slate-400 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
             <div>
-              &copy; 2026 LiteFlash Company. All rights reserved. Austin, Texas, United States.
+              &copy; 2026 LiteFlash Company. Designed for Construction, Architectural & Engineering Teams.
             </div>
-            <div className="flex items-center gap-2.5 font-semibold justify-center">
-              <span>100% Free Forever</span>
-              <span>&bull;</span>
-              <span>iPhone & Android Ready</span>
-              <span>&bull;</span>
-              <span>Tamper-Proof Protected</span>
+            <div className="flex items-center gap-2.5 font-bold text-amber-300">
+              <span>Google Drive &bull; SharePoint &bull; OneDrive &bull; Dropbox Compatible</span>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* ========================================================================= */}
-      {/* 4. MODAL: FREE USER REGISTRATION (NAME + EMAIL ONLY, ZERO CHARGES)        */}
-      {/* ========================================================================= */}
+      {/* MODALS */}
       {showRegisterModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-md bg-white p-6 sm:p-8 rounded-3xl shadow-2xl space-y-5 sm:space-y-6 font-sans my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <DocuSignStyleLogo />
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowRegisterModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-2 cursor-pointer"
-                aria-label="Close modal"
-              >
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative w-full max-w-md bg-[#180a33] p-6 sm:p-8 rounded-3xl shadow-2xl space-y-5 border border-amber-400/40 text-white">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+              <DocuVaultLogo />
+              <button type="button" onClick={() => setShowRegisterModal(false)} className="text-slate-400 hover:text-white p-2">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {regSuccess ? (
-              <div className="py-4 sm:py-6 text-center space-y-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">
+              <div className="py-6 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl font-bold border border-emerald-500/40">
                   ✓
                 </div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#130032]">
+                <h3 className="text-lg font-bold text-white">
                   Welcome, {registeredUser?.name}!
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Your free DocuVault account is now active with <b>zero hidden charges</b>. You can now deposit and send files with full peace of mind.
+                <p className="text-xs text-slate-300">
+                  Your free Contractor Vault account is active with zero hidden fees.
                 </p>
-                <div className="p-3 bg-emerald-50 rounded-xl text-emerald-800 text-xs font-bold border border-emerald-200">
-                  ✨ 100% Free Forever &bull; No Credit Card Required
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowRegisterModal(false)}
-                  className="w-full min-h-[48px] py-3 bg-[#130032] hover:bg-[#005cb9] text-white font-bold text-xs rounded-full transition cursor-pointer"
-                >
-                  Start Using DocuVault
+                <button type="button" onClick={() => setShowRegisterModal(false)} className="w-full py-3 bg-[#ffc72c] text-[#130032] font-extrabold text-xs rounded-full">
+                  Start Sending Drawings
                 </button>
               </div>
             ) : (
-              <div className="space-y-4">
+              <form onSubmit={handleRegisterSubmit} className="space-y-3">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>100% Free &bull; No Hidden Charges</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#130032] tracking-tight">
-                    Create Your Free Account
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Sign up with your name and email only. No credit card or billing details required.
-                  </p>
+                  <span className="text-[10px] font-bold bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full">
+                    100% Free Contractor Account
+                  </span>
+                  <h3 className="text-xl font-extrabold text-white">Create Free Account</h3>
                 </div>
 
-                {regError && (
-                  <div className="p-3 bg-rose-50 text-rose-800 text-xs rounded-xl border border-rose-200">
-                    {regError}
-                  </div>
-                )}
+                {regError && <div className="p-2.5 bg-rose-950/80 text-rose-200 text-xs rounded-xl border border-rose-600">{regError}</div>}
 
-                <form onSubmit={handleRegisterSubmit} className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      value={regName}
-                      onChange={(e) => setRegName(e.target.value)}
-                      placeholder="e.g. John Doe"
-                      className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-50 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-[#005cb9] transition"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">Your Full Name / Company</label>
+                  <input
+                    type="text"
+                    value={regName}
+                    onChange={(e) => setRegName(e.target.value)}
+                    placeholder="e.g. Marcus Vance Construction"
+                    className="w-full text-xs p-3 bg-slate-900 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400"
+                  />
+                </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      value={regEmail}
-                      onChange={(e) => setRegEmail(e.target.value)}
-                      placeholder="name@company.com"
-                      className="w-full text-base sm:text-xs p-3.5 sm:p-3 bg-slate-50 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-[#005cb9] transition"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">Work Email</label>
+                  <input
+                    type="email"
+                    value={regEmail}
+                    onChange={(e) => setRegEmail(e.target.value)}
+                    placeholder="superintendent@buildcorp.com"
+                    className="w-full text-xs p-3 bg-slate-900 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400"
+                  />
+                </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl space-y-1.5 text-[11px] text-slate-600">
-                    <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Free 5 MB Transfers</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Protected Client Isolation</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Direct High-Speed Delivery</span>
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={regLoading}
-                    className="w-full min-h-[50px] py-3.5 bg-[#ffc72c] hover:bg-[#ffb703] text-[#130032] font-extrabold text-xs uppercase tracking-wider rounded-full transition shadow-lg shadow-[#ffc72c]/20 cursor-pointer"
-                  >
-                    {regLoading ? "Registering..." : "Create Free Account"}
-                  </button>
-
-                  <p className="text-[10px] text-center text-slate-400">
-                    By signing up, you agree to DocuVault's 5-day safe auto-purge terms.
-                  </p>
-                </form>
-              </div>
+                <button type="submit" disabled={regLoading} className="w-full py-3.5 bg-[#ffc72c] hover:bg-[#ffb703] text-[#130032] font-extrabold text-xs uppercase tracking-wider rounded-full shadow-lg">
+                  {regLoading ? "Registering..." : "Create Free Account"}
+                </button>
+              </form>
             )}
           </div>
         </div>
       )}
 
-      {/* 5. TERMS MODAL */}
+      {/* TERMS MODAL */}
       {showTermsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg bg-white p-6 sm:p-8 rounded-3xl shadow-2xl max-h-[85vh] overflow-y-auto space-y-4 font-sans">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <DocuSignStyleLogo />
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowTermsModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-2 cursor-pointer"
-                aria-label="Close modal"
-              >
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative w-full max-w-lg bg-[#180a33] p-6 sm:p-8 rounded-3xl shadow-2xl max-h-[85vh] overflow-y-auto space-y-4 text-white border border-slate-700 text-xs">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+              <DocuVaultLogo />
+              <button type="button" onClick={() => setShowTermsModal(false)} className="text-slate-400 hover:text-white p-2">
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
-              <h4 className="font-extrabold text-[#130032] text-sm">1. 100% Free Service & No Hidden Charges</h4>
-              <p>
-                DocuVault by LiteFlash is completely free to use for files up to 5 megabytes (5 MB). There are no trial periods, no hidden fees, and no credit card required.
-              </p>
-
-              <h4 className="font-extrabold text-[#130032] text-sm">2. Proprietary Privacy Isolation</h4>
-              <p>
-                Files uploaded to DocuVault are secured client-side inside your browser before transmission. LiteFlash servers and third-party hosting providers cannot inspect or tamper with your private files.
-              </p>
-
-              <h4 className="font-extrabold text-[#130032] text-sm">3. Anti-Tampering Guarantee</h4>
-              <p>
-                Every payload includes a tamper-verification signature. If a cloud hosting provider or server tampers with the file, client delivery is automatically aborted.
-              </p>
-
-              <h4 className="font-extrabold text-[#130032] text-sm">4. 5-Day Automatic Expiration</h4>
-              <p>
-                All generated download links are valid for exactly five (5) days from the time of transfer. After 5 days, files are automatically purged from our servers to maintain disk cleanliness and user privacy.
-              </p>
-            </div>
-
+            <h4 className="font-extrabold text-amber-300 text-sm">Construction Drawing Transfer & 5-Day Auto-Purge Protocol</h4>
+            <p className="text-slate-300 leading-relaxed">
+              DocuVault by LiteFlash provides free, tamper-proof submittal transfers up to 5 MB. All transfer packages automatically expire in five (5) days to enforce project revision discipline on active construction sites.
+            </p>
             <div className="pt-3 flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  setAgreedTerms(true);
-                  setShowTermsModal(false);
-                }}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#130032] hover:bg-[#005cb9] text-white font-bold text-xs rounded-full transition cursor-pointer"
-              >
+              <button type="button" onClick={() => { setAgreedTerms(true); setShowTermsModal(false); }} className="px-6 py-2.5 bg-[#ffc72c] text-[#130032] font-bold rounded-full">
                 I Understand & Accept
               </button>
             </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }

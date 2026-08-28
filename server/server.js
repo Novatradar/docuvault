@@ -276,24 +276,44 @@ app.get("/d/:downloadKey", (req, res) => {
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
+      background: #0d041e;
+      color: #f8fafc;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       padding: 1.25rem;
       -webkit-text-size-adjust: 100%;
     }
+    .back-home-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.825rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      transition: all 0.2s;
+    }
+    .back-home-top:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffc72c;
+    }
     .card {
-      background: #ffffff;
-      padding: 2.25rem 2rem;
+      background: #180a33;
+      padding: 2.25rem 1.75rem;
       border-radius: 1.75rem;
       max-width: 440px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 15px 35px -8px rgba(19, 0, 50, 0.07);
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 199, 44, 0.35);
     }
     .logo {
       display: inline-flex;
@@ -301,7 +321,7 @@ app.get("/d/:downloadKey", (req, res) => {
       gap: 0.5rem;
       font-weight: 800;
       font-size: 1.2rem;
-      color: #130032;
+      color: #ffffff;
       margin-bottom: 1.25rem;
       text-decoration: none;
     }
@@ -311,22 +331,22 @@ app.get("/d/:downloadKey", (req, res) => {
       gap: 0.4rem;
       font-size: 0.75rem;
       font-weight: 800;
-      background: #ecfdf5;
-      color: #065f46;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
       margin-bottom: 1.25rem;
-      border: 1px solid #d1fae5;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
     h1 {
       font-size: 1.45rem;
       font-weight: 800;
-      color: #130032;
+      color: #ffffff;
       letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
     }
     p.subtitle {
-      color: #64748b;
+      color: #cbd5e1;
       font-size: 0.925rem;
       line-height: 1.5;
       margin-bottom: 1.5rem;
@@ -360,7 +380,7 @@ app.get("/d/:downloadKey", (req, res) => {
       width: 100%;
       min-height: 40px;
       background: transparent;
-      color: #005cb9;
+      color: #ffc72c;
       text-decoration: none;
       padding: 0.6rem;
       border-radius: 9999px;
@@ -375,24 +395,45 @@ app.get("/d/:downloadKey", (req, res) => {
       align-items: center;
       gap: 0.35rem;
       font-size: 0.75rem;
-      color: #92400e;
-      background: #fffbeb;
-      border: 1px solid #fef3c7;
+      color: #fef08a;
+      background: rgba(254, 240, 138, 0.1);
+      border: 1px solid rgba(254, 240, 138, 0.25);
       padding: 0.35rem 0.85rem;
       border-radius: 8px;
       margin-top: 1.5rem;
       font-weight: 600;
     }
+    .btn-back-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.2s;
+    }
+    .btn-back-main:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffc72c;
+    }
     .footer-note {
       font-size: 0.75rem;
-      color: #94a3b8;
-      margin-top: 1rem;
+      color: #64748b;
+      margin-top: 1.25rem;
     }
     .error-box {
       display: none;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fecaca;
       padding: 1rem;
       border-radius: 1rem;
       font-size: 0.85rem;
@@ -402,8 +443,8 @@ app.get("/d/:downloadKey", (req, res) => {
     .spinner {
       width: 40px;
       height: 40px;
-      border: 3px solid #e2e8f0;
-      border-top: 3px solid #005cb9;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top: 3px solid #ffc72c;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 1.25rem auto;
@@ -412,9 +453,14 @@ app.get("/d/:downloadKey", (req, res) => {
   </style>
 </head>
 <body>
+  
+  <a href="/" class="back-home-top">
+    <span>← Back to Main Homepage</span>
+  </a>
+
   <div class="card">
     <a href="/" class="logo">
-      <svg width="26" height="26" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#130032"/><circle cx="50" cy="50" r="16" fill="#ffc72c"/></svg>
+      <svg width="26" height="26" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ffc72c"/><circle cx="50" cy="50" r="16" fill="#130032"/></svg>
       docuvault <span style="font-size: 0.65rem; background: #ffc72c; color: #130032; padding: 2px 6px; border-radius: 4px; font-weight: 800;">PRO</span>
     </a>
 
@@ -442,6 +488,10 @@ app.get("/d/:downloadKey", (req, res) => {
           ⏱️ This transfer link will expire in 5 days
         </div>
       </div>
+
+      <a href="/" class="btn-back-main">
+        Go to DocuVault Main Website
+      </a>
     </div>
 
     <div id="error-box" class="error-box"></div>
