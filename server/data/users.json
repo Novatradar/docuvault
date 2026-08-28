@@ -1,0 +1,16 @@
+[
+  {
+    "id": "usr_029vdg0oc",
+    "name": "Sarah Connor",
+    "email": "sarah@cyberdyne.org",
+    "plan": "100% Free - No Hidden Charges",
+    "created_at": "2026-08-28T08:51:02.621Z"
+  },
+  {
+    "id": "usr_ucendastz",
+    "name": "john doe",
+    "email": "johndoes@gmail.com",
+    "plan": "100% Free - No Hidden Charges",
+    "created_at": "2026-08-28T08:52:22.577Z"
+  }
+]

@@ -1,0 +1,282 @@
+{
+  "files": [
+    {
+      "id": "doc_3f6f9f6d20fb",
+      "original_name": "all_outlook_email_addresses_all_folders.xlsx",
+      "saved_name": "vault-enc-1787907210447-957164542.enc",
+      "size": 244620,
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "iv_hex": "f55b0a5421e731247c99c6c5",
+      "checksum_sha256": "320d18d55840440bbb1f83435c2130f39f81941d829b3dd41168ea63e49c5249",
+      "is_encrypted": true,
+      "sender_name": "John doe",
+      "title": "all_outlook_email_addresses_all_folders.xlsx",
+      "message": "",
+      "download_key": "78aa055fb28918be",
+      "created_at": "2026-08-28T08:53:30.451Z",
+      "expires_at": "2026-09-02T08:53:30.451Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T08:53:43.987Z"
+    },
+    {
+      "id": "doc_3031dcf7e829",
+      "original_name": "agreement.pdf",
+      "saved_name": "vault-enc-1787905642656-190331165.enc",
+      "size": 70,
+      "mime_type": "application/pdf",
+      "iv_hex": "d948ee4757ede86d9ff7698d",
+      "checksum_sha256": "51c96ea4f1bc1526ee96f994569d217c2593d9b7835428231bf0d8710145b56c",
+      "is_encrypted": true,
+      "sender_name": "Alice Counsel",
+      "title": "NDA Agreement",
+      "message": "",
+      "download_key": "a692ec03d053de24",
+      "created_at": "2026-08-28T08:27:22.663Z",
+      "expires_at": "2026-09-02T08:27:22.663Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T08:27:22.682Z"
+    },
+    {
+      "id": "doc_2db5a2dfd833",
+      "original_name": "test.txt",
+      "saved_name": "vault-enc-1787905607429-921472463.enc",
+      "size": 32,
+      "mime_type": "application/octet-stream",
+      "iv_hex": "ef9df6d8dea70f4cf8c10031",
+      "checksum_sha256": "",
+      "is_encrypted": true,
+      "sender_name": "DocuVault User",
+      "title": "test.txt",
+      "message": "",
+      "download_key": "6d487191427500d7",
+      "created_at": "2026-08-28T08:26:47.430Z",
+      "expires_at": "2026-09-02T08:26:47.430Z",
+      "downloads_count": 2,
+      "last_downloaded_at": "2026-08-28T08:27:01.937Z"
+    },
+    {
+      "id": "doc_346477a7f337",
+      "original_name": "agreement.pdf",
+      "saved_name": "vault-enc-1787905598770-172671680.enc",
+      "size": 70,
+      "mime_type": "application/pdf",
+      "iv_hex": "c0eec374bca953e1c75d38aa",
+      "checksum_sha256": "51c96ea4f1bc1526ee96f994569d217c2593d9b7835428231bf0d8710145b56c",
+      "is_encrypted": true,
+      "sender_name": "Alice Counsel",
+      "title": "NDA Agreement",
+      "message": "",
+      "download_key": "c5816ef34bf9b7e8",
+      "created_at": "2026-08-28T08:26:38.772Z",
+      "expires_at": "2026-09-02T08:26:38.772Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T08:26:38.793Z"
+    },
+    {
+      "id": "doc_a643d8d70608",
+      "original_name": "agreement.pdf",
+      "saved_name": "vault-enc-1787905585504-501970534.enc",
+      "size": 70,
+      "mime_type": "application/pdf",
+      "iv_hex": "782767bc3e481665b38fe5ec",
+      "checksum_sha256": "51c96ea4f1bc1526ee96f994569d217c2593d9b7835428231bf0d8710145b56c",
+      "is_encrypted": true,
+      "sender_name": "Alice Counsel",
+      "title": "NDA Agreement",
+      "message": "",
+      "download_key": "a0e695abed2ad1f1",
+      "created_at": "2026-08-28T08:26:25.510Z",
+      "expires_at": "2026-09-02T08:26:25.510Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T08:26:25.535Z"
+    },
+    {
+      "id": "doc_dbfe79e5b7ee",
+      "original_name": "all_outlook_email_addresses_all_folders.xlsx",
+      "saved_name": "vault-1787904429085-314867990-all_outlook_email_addresses_all_folders.xlsx",
+      "size": 244620,
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sender_name": "John doe",
+      "title": "Mr",
+      "message": "Project contact",
+      "download_key": "0479cf9943b61784",
+      "created_at": "2026-08-28T08:07:09.092Z",
+      "expires_at": "2026-09-02T08:07:09.092Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T08:08:07.255Z"
+    },
+    {
+      "id": "doc_d13a6e39caa9",
+      "original_name": "all_outlook_email_addresses_all_folders.xlsx",
+      "saved_name": "vault-1787904281025-376459778-all_outlook_email_addresses_all_folders.xlsx",
+      "size": 244620,
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sender_name": "John Doe",
+      "title": "all_outlook_email_addresses_all_folders.xlsx",
+      "message": "Contacts",
+      "download_key": "f066c2a9049c8075",
+      "created_at": "2026-08-28T08:04:41.033Z",
+      "expires_at": "2026-09-02T08:04:41.033Z",
+      "downloads_count": 0,
+      "last_downloaded_at": null
+    },
+    {
+      "id": "doc_0a7f74ed8447",
+      "original_name": "all_outlook_email_addresses_all_folders.xlsx",
+      "saved_name": "vault-1787904018421-132767753-all_outlook_email_addresses_all_folders.xlsx",
+      "size": 244620,
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sender_name": "Forbes",
+      "title": "all_outlook_email_addresses_all_folders.xlsx",
+      "message": "project emails",
+      "download_key": "eb3d1774a2072e3b",
+      "created_at": "2026-08-28T08:00:18.426Z",
+      "expires_at": "2026-09-02T08:00:18.426Z",
+      "downloads_count": 0,
+      "last_downloaded_at": null
+    },
+    {
+      "id": "doc_68356749b35e",
+      "original_name": "document.txt",
+      "saved_name": "vault-1787903894405-12462225-document.txt",
+      "size": 39,
+      "mime_type": "text/plain",
+      "sender_name": "Jane Doe",
+      "title": "Project Summary",
+      "message": "Here is the summary file.",
+      "download_key": "b16038df4176313e",
+      "created_at": "2026-08-28T07:58:14.409Z",
+      "expires_at": "2026-09-02T07:58:14.409Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T07:58:14.417Z"
+    },
+    {
+      "id": "doc_6cac2e3cb967",
+      "original_name": "clean_emails.py",
+      "saved_name": "vault-1787903796517-115162033-clean_emails.py",
+      "size": 669,
+      "mime_type": "text/x-python-script",
+      "sender_name": "john",
+      "title": "Project",
+      "message": "",
+      "download_key": "57672b3a763be9bf",
+      "created_at": "2026-08-28T07:56:36.520Z",
+      "expires_at": "2026-09-02T07:56:36.520Z",
+      "downloads_count": 0,
+      "last_downloaded_at": null
+    },
+    {
+      "id": "doc_ec5b97e919ec",
+      "original_name": "Acme_Contract.pdf",
+      "saved_name": "vault-1787902020961-347271913-Acme_Contract.pdf",
+      "size": 52,
+      "mime_type": "application/pdf",
+      "sender_name": "Acme Creative Co. (Austin, TX)",
+      "title": "August 2026 Deliverables",
+      "message": "Please review and download your file.",
+      "download_key": "a86da1e6544489c9",
+      "created_at": "2026-08-28T07:27:00.965Z",
+      "expires_at": "2026-09-02T07:27:00.965Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T07:27:00.970Z"
+    },
+    {
+      "id": "doc_80a8710f7686",
+      "original_name": "presentation.pdf",
+      "saved_name": "vault-1787901348435-863959370-presentation.pdf",
+      "size": 45,
+      "mime_type": "application/pdf",
+      "title": "Q3 Financials",
+      "message": "Here is the presentation file.",
+      "download_key": "8f11565f0405493b",
+      "created_at": "2026-08-28T07:15:48.438Z",
+      "expires_at": "2026-09-02T07:15:48.438Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T07:15:48.444Z",
+      "is_purged_from_server": false
+    },
+    {
+      "id": "doc_8c35ddc5c3c8",
+      "original_name": "Confidential_Report.txt",
+      "saved_name": "vault-1787901011836-402976164-Confidential_Report.txt",
+      "size": 95,
+      "mime_type": "text/plain",
+      "download_key": "87e041c9a64062a9",
+      "sha256": "d56597db3c4beee3f882dd288d2234ec8b4d6874dd7b0361db1d44ad2d3a40a7",
+      "created_at": "2026-08-28T07:10:11.841Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T07:10:11.850Z",
+      "is_public": true,
+      "tags": [
+        "document"
+      ],
+      "starred": false,
+      "signed_status": "unsigned",
+      "signature_meta": null,
+      "storage_mode": "zero_storage",
+      "burn_after_download": true,
+      "is_purged_from_server": true,
+      "server_space_saved_bytes": 95,
+      "audit_trail": [
+        {
+          "action": "CREATED",
+          "timestamp": "2026-08-28T07:10:11.843Z",
+          "details": "Created with Zero-Server-Storage (Auto-purges instantly on download to save space)"
+        },
+        {
+          "action": "DOWNLOADED",
+          "timestamp": "2026-08-28T07:10:11.850Z",
+          "details": "Direct 0s Auto-Download trigger #1"
+        },
+        {
+          "action": "SERVER_SPACE_FREED",
+          "timestamp": "2026-08-28T07:10:11.853Z",
+          "details": "File purged from server disk to save 100% storage space (0.1 KB saved)."
+        }
+      ]
+    },
+    {
+      "id": "doc_1f5e51bd319a",
+      "original_name": "Non_Disclosure_Agreement.pdf",
+      "saved_name": "vault-1787900812589-408629637-Non_Disclosure_Agreement.pdf",
+      "size": 77,
+      "mime_type": "application/pdf",
+      "download_key": "180ca957a3db6ae7",
+      "sha256": "234ac9a57a22a86233e82a1ebc2e74d5e733fb9b0681adfce5a3f8cbedeac817",
+      "created_at": "2026-08-28T07:06:52.593Z",
+      "downloads_count": 1,
+      "last_downloaded_at": "2026-08-28T07:06:52.599Z",
+      "is_public": true,
+      "tags": [
+        "pdf"
+      ],
+      "starred": false,
+      "signed_status": "signed",
+      "signature_meta": {
+        "signerName": "Elena Vance, Chief Legal Officer",
+        "signedAt": "2026-08-28T07:06:52.624Z",
+        "certificateId": "DV-CERT-32F2D20A",
+        "sealType": "DocuVault Verified & Sealed",
+        "signatureImage": null,
+        "customNotes": "Legally binding electronic signature pursuant to ESIGN and eIDAS."
+      },
+      "audit_trail": [
+        {
+          "action": "CREATED",
+          "timestamp": "2026-08-28T07:06:52.593Z",
+          "details": "Direct Upload to DocuVault"
+        },
+        {
+          "action": "DOWNLOADED",
+          "timestamp": "2026-08-28T07:06:52.599Z",
+          "details": "Direct Auto-Download trigger #1"
+        },
+        {
+          "action": "DIGITALLY_SIGNED",
+          "timestamp": "2026-08-28T07:06:52.624Z",
+          "details": "Signed by Elena Vance, Chief Legal Officer (Certificate: DV-CERT-32F2D20A)"
+        }
+      ]
+    }
+  ]
+}

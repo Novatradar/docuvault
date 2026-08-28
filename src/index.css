@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* DocuSign Style Modern Shadows & Gradients */
+.ds-shadow {
+  box-shadow: 0 20px 40px -15px rgba(19, 0, 50, 0.08), 0 0 0 1px rgba(19, 0, 50, 0.04);
+}
+
+.ds-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgba(19, 0, 50, 0.12), 0 0 0 1px rgba(0, 92, 185, 0.15);
+}
+
+/* Floating status badge float animation */
+@keyframes ds-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ds-float-1 {
+  animation: ds-float 4s ease-in-out infinite;
+}
+
+.ds-float-2 {
+  animation: ds-float 5s ease-in-out 1s infinite;
+}

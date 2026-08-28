@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  docuvault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docuvault_app
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - docuvault_uploads:/app/server/uploads
+      - docuvault_data:/app/server/data
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+
+volumes:
+  docuvault_uploads:
+  docuvault_data:
