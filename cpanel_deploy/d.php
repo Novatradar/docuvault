@@ -10,7 +10,6 @@ if ($downloadKey && file_exists($vaultFile)) {
     foreach ($vault['files'] as $f) {
         if ($f['download_key'] === $downloadKey) {
             if (!empty($f['expires_at']) && strtotime($f['expires_at']) < $now) {
-                // Expired
                 http_response_code(404);
                 readfile(__DIR__ . '/expired.html');
                 exit;
@@ -35,10 +34,9 @@ if (!$fileRecord) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Downloading Document — DocuVault</title>
+  <title>Download Document — DocuVault</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#130032">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -57,12 +55,12 @@ if (!$fileRecord) {
     }
     .card {
       background: #ffffff;
-      padding: 2.25rem 1.75rem;
+      padding: 2.25rem 2rem;
       border-radius: 1.75rem;
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 45px -10px rgba(19, 0, 50, 0.08);
+      box-shadow: 0 15px 35px -8px rgba(19, 0, 50, 0.07);
       border: 1px solid #e2e8f0;
     }
     .logo {
@@ -70,12 +68,12 @@ if (!$fileRecord) {
       align-items: center;
       gap: 0.5rem;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #130032;
       margin-bottom: 1.25rem;
       text-decoration: none;
     }
-    .badge {
+    .success-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -85,47 +83,79 @@ if (!$fileRecord) {
       color: #065f46;
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #d1fae5;
     }
-    h1 { font-size: 1.45rem; font-weight: 800; color: #130032; margin-bottom: 0.5rem; }
-    p { color: #64748b; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem; }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #130032;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    p.subtitle {
+      color: #64748b;
+      font-size: 0.925rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
     .btn-download {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       width: 100%;
-      min-height: 52px;
+      min-height: 50px;
       background: #ffc72c;
       color: #130032;
       text-decoration: none;
-      padding: 0.95rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       border-radius: 9999px;
       font-weight: 800;
       font-size: 0.95rem;
       border: none;
       cursor: pointer;
-      box-shadow: 0 8px 20px -4px rgba(255, 199, 44, 0.4);
+      box-shadow: 0 8px 18px -4px rgba(255, 199, 44, 0.4);
       -webkit-tap-highlight-color: transparent;
+      transition: all 0.15s ease;
     }
-    .btn-download:active { background: #ffb703; transform: scale(0.98); }
+    .btn-download:hover { background: #ffb703; }
+    .btn-download:active { transform: scale(0.98); }
     .btn-preview {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 44px;
+      min-height: 40px;
       background: transparent;
       color: #005cb9;
       text-decoration: none;
-      padding: 0.75rem;
+      padding: 0.6rem;
       border-radius: 9999px;
       font-weight: 700;
       font-size: 0.85rem;
       margin-top: 0.5rem;
       cursor: pointer;
     }
-    .footer-note { font-size: 0.75rem; color: #94a3b8; margin-top: 1.5rem; }
+    .btn-preview:hover { text-decoration: underline; }
+    .expiry-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+      font-weight: 600;
+    }
+    .footer-note {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 1rem;
+    }
     .error-box {
       display: none;
       background: #fef2f2;
@@ -138,8 +168,8 @@ if (!$fileRecord) {
       margin-top: 1rem;
     }
     .spinner {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border: 3px solid #e2e8f0;
       border-top: 3px solid #005cb9;
       border-radius: 50%;
@@ -152,16 +182,18 @@ if (!$fileRecord) {
 <body>
   <div class="card">
     <a href="/" class="logo">
-      <svg width="28" height="28" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#130032"/><circle cx="50" cy="50" r="16" fill="#ffc72c"/></svg>
+      <svg width="26" height="26" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#130032"/><circle cx="50" cy="50" r="16" fill="#ffc72c"/></svg>
       docuvault <span style="font-size: 0.65rem; background: #ffc72c; color: #130032; padding: 2px 6px; border-radius: 4px; font-weight: 800;">PRO</span>
     </a>
 
-    <div class="badge">
-      🛡️ Protected Direct Stream
+    <div>
+      <div class="success-badge">
+        ✓ Verified Protected Stream
+      </div>
     </div>
 
     <h1 id="status-title">Preparing Your Download...</h1>
-    <p id="status-desc">Verifying file integrity and preparing direct download for your device...</p>
+    <p id="status-desc" class="subtitle">Checking transfer integrity and starting your download...</p>
 
     <div id="loader" class="spinner"></div>
 
@@ -172,6 +204,12 @@ if (!$fileRecord) {
       <a id="btn-preview" class="btn-preview" href="#" target="_blank" style="display: none;">
         Preview in Browser
       </a>
+
+      <div>
+        <div class="expiry-tag">
+          ⏱️ This transfer link will expire in 5 days
+        </div>
+      </div>
     </div>
 
     <div id="error-box" class="error-box"></div>
@@ -277,8 +315,8 @@ if (!$fileRecord) {
         }
 
         loader.style.display = "none";
-        title.textContent = "Your File is Ready!";
-        desc.textContent = originalName + " is prepared for your device.";
+        title.textContent = "Your document has been downloaded.";
+        desc.textContent = "Preview in downloads.";
         actionArea.style.display = "block";
 
       } catch (err) {
