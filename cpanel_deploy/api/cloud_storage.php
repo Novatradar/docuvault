@@ -1,35 +1,51 @@
 <?php
-// Standalone Cloud Storage Adapter for Namecheap Shared Hosting (Cloudflare R2, Backblaze B2, Supabase)
+// Smart Auto-Adaptive Storage Adapter for DocuVault
 class CloudStorage {
     private $config;
 
     public function __construct() {
         $configFile = __DIR__ . '/../data/storage_config.json';
         if (file_exists($configFile)) {
-            $this->config = json_decode(file_get_contents($configFile), true);
+            $this->config = json_decode(file_get_contents($configFile), true) ?: ['storage_type' => 'local'];
         } else {
             $this->config = ['storage_type' => 'local'];
         }
     }
 
-    public function isExternal() {
-        $type = $this->config['storage_type'] ?? 'local';
-        return in_array($type, ['cloudflare_r2', 'backblaze_b2', 'supabase']);
-    }
-
     public function uploadFile($tmpFilePath, $savedName, $mimeType = 'application/octet-stream') {
         $type = $this->config['storage_type'] ?? 'local';
 
+        // 1. Check if Supabase configured with real keys
         if ($type === 'supabase') {
-            return $this->uploadToSupabase($tmpFilePath, $savedName, $mimeType);
-        } elseif ($type === 'cloudflare_r2' || $type === 'backblaze_b2') {
-            return $this->uploadToS3Compatible($tmpFilePath, $savedName, $mimeType, $type);
+            $sup = $this->config['providers']['supabase'] ?? [];
+            if (!empty($sup['supabase_url']) && !empty($sup['service_role_key']) && strpos($sup['supabase_url'], 'YOUR_') === false) {
+                $uploaded = $this->uploadToSupabase($tmpFilePath, $savedName, $mimeType);
+                if ($uploaded) return true;
+            }
         }
 
-        // Local fallback
-        $localPath = __DIR__ . '/../uploads/' . $savedName;
-        if (!is_dir(dirname($localPath))) mkdir(dirname($localPath), 0755, true);
-        return move_uploaded_file($tmpFilePath, $localPath);
+        // 2. Check if Cloudflare R2 / Backblaze B2 configured with real keys
+        if ($type === 'cloudflare_r2' || $type === 'backblaze_b2') {
+            $p = $this->config['providers'][$type] ?? [];
+            $key = ($type === 'cloudflare_r2') ? ($p['access_key_id'] ?? '') : ($p['key_id'] ?? '');
+            if (!empty($key) && strpos($key, 'YOUR_') === false) {
+                $uploaded = $this->uploadToS3Compatible($tmpFilePath, $savedName, $mimeType, $type);
+                if ($uploaded) return true;
+            }
+        }
+
+        // 3. Robust Out-of-the-Box Local Storage Fallback
+        $uploadsDir = __DIR__ . '/../uploads';
+        if (!is_dir($uploadsDir)) {
+            @mkdir($uploadsDir, 0777, true);
+        }
+        $localPath = $uploadsDir . '/' . $savedName;
+
+        if (is_uploaded_file($tmpFilePath)) {
+            return @move_uploaded_file($tmpFilePath, $localPath);
+        } else {
+            return @copy($tmpFilePath, $localPath);
+        }
     }
 
     public function getFileStreamUrlOrContent($savedName) {
@@ -37,19 +53,21 @@ class CloudStorage {
 
         if ($type === 'supabase') {
             $sup = $this->config['providers']['supabase'] ?? [];
-            $url = rtrim($sup['supabase_url'], '/') . '/storage/v1/object/public/' . $sup['bucket_name'] . '/' . $savedName;
-            return ['type' => 'url', 'url' => $url];
+            if (!empty($sup['supabase_url']) && strpos($sup['supabase_url'], 'YOUR_') === false) {
+                $url = rtrim($sup['supabase_url'], '/') . '/storage/v1/object/public/' . $sup['bucket_name'] . '/' . $savedName;
+                return ['type' => 'url', 'url' => $url];
+            }
         }
 
         if ($type === 'cloudflare_r2') {
             $r2 = $this->config['providers']['cloudflare_r2'] ?? [];
-            if (!empty($r2['public_url_prefix'])) {
+            if (!empty($r2['public_url_prefix']) && strpos($r2['public_url_prefix'], 'YOUR_') === false) {
                 $url = rtrim($r2['public_url_prefix'], '/') . '/' . $savedName;
                 return ['type' => 'url', 'url' => $url];
             }
         }
 
-        // Local fallback
+        // Local storage
         $localPath = __DIR__ . '/../uploads/' . $savedName;
         if (file_exists($localPath)) {
             return ['type' => 'local', 'path' => $localPath];
@@ -58,7 +76,6 @@ class CloudStorage {
         return null;
     }
 
-    // Direct Upload to Supabase Storage (100% Free)
     private function uploadToSupabase($tmpFilePath, $savedName, $mimeType) {
         $sup = $this->config['providers']['supabase'] ?? [];
         if (empty($sup['supabase_url']) || empty($sup['service_role_key'])) return false;
@@ -84,7 +101,6 @@ class CloudStorage {
         return ($httpCode === 200 || $httpCode === 201);
     }
 
-    // Direct Upload to Cloudflare R2 / Backblaze B2 via AWS SigV4
     private function uploadToS3Compatible($tmpFilePath, $savedName, $mimeType, $provider) {
         $p = $this->config['providers'][$provider] ?? [];
         if ($provider === 'cloudflare_r2') {
@@ -100,17 +116,12 @@ class CloudStorage {
             $secretKey = $p['application_key'] ?? '';
             $bucket = $p['bucket_name'] ?? 'docuvault-files';
             $endpointUrl = parse_url($p['endpoint'] ?? 'https://s3.us-west-004.backblazeb2.com');
-            $host = $endpointUrl['host'];
+            $host = $endpointUrl['host'] ?? 's3.us-west-004.backblazeb2.com';
             $endpoint = rtrim($p['endpoint'], '/') . "/{$bucket}/{$savedName}";
             $region = 'us-west-004';
         }
 
-        if (empty($accessKey) || empty($secretKey)) {
-            // Fallback to local
-            $localPath = __DIR__ . '/../uploads/' . $savedName;
-            if (!is_dir(dirname($localPath))) mkdir(dirname($localPath), 0755, true);
-            return move_uploaded_file($tmpFilePath, $localPath);
-        }
+        if (empty($accessKey) || empty($secretKey)) return false;
 
         $fileData = file_get_contents($tmpFilePath);
         $payloadHash = hash('sha256', $fileData);
@@ -119,13 +130,24 @@ class CloudStorage {
         $dateStamp = $now->format('Ymd');
 
         $canonicalUri = "/{$bucket}/{$savedName}";
-        $canonicalHeaders = "host:{$host}\nx-amz-content-sha256:{$payloadHash}\nx-amz-date:{$amzDate}\n";
+        $canonicalHeaders = "host:{$host}
+x-amz-content-sha256:{$payloadHash}
+x-amz-date:{$amzDate}
+";
         $signedHeaders = "host;x-amz-content-sha256;x-amz-date";
-        $canonicalRequest = "PUT\n{$canonicalUri}\n\n{$canonicalHeaders}\n{$signedHeaders}\n{$payloadHash}";
+        $canonicalRequest = "PUT
+{$canonicalUri}
+
+{$canonicalHeaders}
+{$signedHeaders}
+{$payloadHash}";
 
         $algorithm = "AWS4-HMAC-SHA256";
         $credentialScope = "{$dateStamp}/{$region}/s3/aws4_request";
-        $stringToSign = "{$algorithm}\n{$amzDate}\n{$credentialScope}\n" . hash('sha256', $canonicalRequest);
+        $stringToSign = "{$algorithm}
+{$amzDate}
+{$credentialScope}
+" . hash('sha256', $canonicalRequest);
 
         $kSecret = 'AWS4' . $secretKey;
         $kDate = hash_hmac('sha256', $dateStamp, $kSecret, true);

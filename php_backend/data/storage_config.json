@@ -1,23 +1,23 @@
 {
-  "storage_type": "cloudflare_r2",
-  "comment": "Choose 'cloudflare_r2', 'backblaze_b2', 'supabase', or 'local'. Cloudflare R2 gives 10 GB 100% Free Forever with 0 egress fees.",
+  "storage_type": "auto",
+  "comment": "Defaults to local host storage automatically. When you add real Cloudflare R2, Backblaze, or Supabase keys, it automatically streams to the cloud.",
   "providers": {
     "cloudflare_r2": {
-      "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
-      "access_key_id": "YOUR_R2_ACCESS_KEY_ID",
-      "secret_access_key": "YOUR_R2_SECRET_ACCESS_KEY",
+      "account_id": "",
+      "access_key_id": "",
+      "secret_access_key": "",
       "bucket_name": "docuvault-files",
-      "public_url_prefix": "https://pub-YOUR_HASH.r2.dev"
+      "public_url_prefix": ""
     },
     "backblaze_b2": {
-      "key_id": "YOUR_B2_KEY_ID",
-      "application_key": "YOUR_B2_APP_KEY",
+      "key_id": "",
+      "application_key": "",
       "bucket_name": "docuvault-files",
-      "endpoint": "https://s3.us-west-004.backblazeb2.com"
+      "endpoint": ""
     },
     "supabase": {
-      "supabase_url": "https://YOUR_PROJECT.supabase.co",
-      "service_role_key": "YOUR_SUPABASE_SERVICE_ROLE_KEY",
+      "supabase_url": "",
+      "service_role_key": "",
       "bucket_name": "docuvault"
     }
   }
